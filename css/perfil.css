@@ -549,3 +549,20 @@ body.profile-page {
         flex-direction: column;
     }
 }
+
+.pf-cv-button {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 13px 24px;
+    background: #183b56;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.pf-cv-button:hover {
+    background: #f17c62;
+    transform: translateY(-3px);
+}
