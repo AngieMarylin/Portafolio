@@ -1,0 +1,764 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Laboratorio remoto: Ley de Hooke | Angie Marylin Alegría Albán</title>
+
+    <meta name="description" content="Desarrollo de un laboratorio remoto de la ley de Hooke mediante instrumentación física, control robótico, adquisición de imágenes y visión artificial.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/hooke.css">
+</head>
+
+<body class="hooke-page">
+
+    <div class="paint paint-one"></div>
+    <div class="grain"></div>
+
+    <!-- NAVEGACIÓN -->
+    <header class="site-header">
+        <a class="brand" href="../index.html">AMA<span>.</span></a>
+
+        <button class="menu-toggle" aria-label="Abrir menú">
+            ☰
+        </button>
+
+        <nav class="main-nav">
+            <a href="../index.html">Inicio</a>
+            <a href="../index.html#ciencia">Ciencia</a>
+            <a href="../index.html#ingenieria">Ingeniería</a>
+            <a href="../index.html#innovacion">Innovación</a>
+            <a href="../index.html#arte">Arte</a>
+            <a href="../index.html#contacto">Contacto</a>
+        </nav>
+    </header>
+
+
+    <main class="hooke-main">
+
+        <!-- 01. PORTADA -->
+        <section class="hooke-hero">
+
+            <div class="hooke-hero-content">
+
+                <div class="hooke-eyebrow">
+                    <span class="hooke-status-dot"></span>
+                    EXPERIMENTACIÓN FÍSICA · VISIÓN ARTIFICIAL
+                </div>
+
+                <p class="hooke-project-number">
+                    PROYECTO DE INSTRUMENTACIÓN
+                </p>
+
+                <h1>
+                    Laboratorio<br>
+                    remoto: <span>Ley de Hooke.</span>
+                </h1>
+
+                <p class="hooke-hero-description">
+                    Integración de infraestructura experimental,
+                    mecanismos robóticos y procesamiento de imágenes
+                    para estudiar la deformación de un resorte
+                    bajo diferentes cargas.
+                </p>
+
+                <div class="hooke-hero-tags">
+                    <span>Python</span>
+                    <span>OpenCV</span>
+                    <span>Visión artificial</span>
+                    <span>Instrumentación</span>
+                </div>
+
+                <a href="#hooke-funcionamiento" class="hooke-primary-link">
+                    EXPLORAR EL LABORATORIO
+                    <span>↘</span>
+                </a>
+
+            </div>
+
+
+            <div class="hooke-hero-visual">
+
+                <div class="hooke-visual-frame">
+
+                    <div class="hooke-frame-top">
+                        <span>EXPERIMENTO / 001</span>
+                        <span>REGISTRO VISUAL</span>
+                    </div>
+
+                    <video
+                        class="hooke-hero-video"
+                        controls
+                        preload="metadata"
+                        playsinline
+                        poster="../img/hooke/leyhooke3.jfif">
+
+                        <source src="../videos/laboratorio-hooke.mp4" type="video/mp4">
+
+                        Tu navegador no puede reproducir este video.
+                    </video>
+
+                    <div class="hooke-frame-bottom">
+                        <span>MONTAJE EXPERIMENTAL</span>
+                        <span>REGISTRO AUDIOVISUAL</span>
+                    </div>
+
+                </div>
+
+                <div class="hooke-visual-caption">
+                    <span class="hooke-caption-line"></span>
+                    <span>Observación del sistema experimental</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DATOS DEL PROYECTO -->
+        <section class="hooke-project-data">
+
+            <div>
+                <span>ÁREA</span>
+                <strong>Instrumentación física</strong>
+            </div>
+
+            <div>
+                <span>CONTROL</span>
+                <strong>Mecanismo robótico</strong>
+            </div>
+
+            <div>
+                <span>PROCESAMIENTO</span>
+                <strong>Python · OpenCV</strong>
+            </div>
+
+            <div>
+                <span>OBJETIVO</span>
+                <strong>Medición de elongación</strong>
+            </div>
+
+        </section>
+
+
+        <!-- 02. FUNCIONAMIENTO DEL LABORATORIO -->
+        <section class="hooke-section" id="hooke-funcionamiento">
+
+            <div class="hooke-section-heading">
+                <span>01 / FUNCIONAMIENTO</span>
+                <h2>¿Cómo funciona el laboratorio remoto?</h2>
+            </div>
+
+            <p class="hooke-section-intro hooke-wide-intro">
+                El experimento combina un sistema físico de aplicación
+                de cargas con mecanismos de movimiento y un sistema
+                de observación mediante cámara. El propósito es estudiar
+                cómo cambia la longitud del resorte cuando se modifica
+                el peso aplicado.
+            </p>
+
+
+            <div class="hooke-process-grid">
+
+                <article class="hooke-process-card">
+                    <span class="hooke-process-number">01</span>
+                    <div class="hooke-process-icon">⚖</div>
+
+                    <h3>Selección de cargas</h3>
+
+                    <p>
+                        Se seleccionan las pesas que se utilizarán
+                        en el experimento. Sus masas son conocidas
+                        y permiten establecer la fuerza aplicada
+                        sobre el sistema.
+                    </p>
+                </article>
+
+
+                <article class="hooke-process-card">
+                    <span class="hooke-process-number">02</span>
+                    <div class="hooke-process-icon">⚙</div>
+
+                    <h3>Manipulación robótica</h3>
+
+                    <p>
+                        Un brazo robótico realiza el movimiento
+                        mecánico necesario para colocar las pesas
+                        seleccionadas en el contenedor del montaje.
+                    </p>
+                </article>
+
+
+                <article class="hooke-process-card">
+                    <span class="hooke-process-number">03</span>
+                    <div class="hooke-process-icon">↕</div>
+
+                    <h3>Movimiento del elevador</h3>
+
+                    <p>
+                        Un mecanismo accionado por motor desplaza
+                        el contenedor unido al resorte. La carga
+                        produce una deformación que puede observarse
+                        en el sistema.
+                    </p>
+                </article>
+
+
+                <article class="hooke-process-card">
+                    <span class="hooke-process-number">04</span>
+                    <div class="hooke-process-icon">⌖</div>
+
+                    <h3>Medición por cámara</h3>
+
+                    <p>
+                        La cámara registra la posición de los
+                        marcadores. El procesamiento de imágenes
+                        permite identificar sus coordenadas
+                        y calcular distancias.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- 03. FUNDAMENTO FÍSICO -->
+        <section class="hooke-section" id="hooke-fundamento">
+
+            <div class="hooke-section-heading">
+                <span>02 / FUNDAMENTO FÍSICO</span>
+                <h2>De la fuerza a la constante elástica</h2>
+            </div>
+
+
+            <div class="hooke-theory-grid">
+
+                <div class="hooke-theory-text">
+
+                    <p class="hooke-section-intro">
+                        El experimento busca relacionar la fuerza
+                        aplicada sobre el resorte con la elongación
+                        que esta produce.
+                    </p>
+
+                    <p>
+                        La fuerza se determina a partir de las masas
+                        seleccionadas para el ensayo. Como sus valores
+                        son conocidos, se calcula el peso mediante
+                        la relación entre masa y aceleración
+                        de la gravedad.
+                    </p>
+
+                    <p>
+                        Por otra parte, la cámara permite observar
+                        el desplazamiento de los marcadores asociados
+                        al montaje. A partir de las posiciones inicial
+                        y final se determina la elongación del resorte.
+                    </p>
+
+                    <p>
+                        Con ambas magnitudes es posible estimar
+                        la constante elástica del resorte dentro
+                        de su régimen de comportamiento lineal.
+                    </p>
+
+                </div>
+
+
+                <div class="hooke-equation-card">
+
+                    <span class="hooke-card-index">
+                        LEY DE HOOKE
+                    </span>
+
+                    <div class="hooke-equation">
+                        F = kx
+                    </div>
+
+                    <div class="hooke-equation-details">
+
+                        <div>
+                            <strong>F</strong>
+                            <span>Fuerza aplicada</span>
+                        </div>
+
+                        <div>
+                            <strong>x</strong>
+                            <span>Elongación</span>
+                        </div>
+
+                        <div>
+                            <strong>k</strong>
+                            <span>Constante elástica</span>
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Se utiliza la relación entre la magnitud
+                        de la fuerza aplicada y la elongación
+                        producida para obtener:
+                    </p>
+
+                    <div class="hooke-equation">
+                        k = F / x
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hooke-distance-card">
+
+                <div>
+                    <span class="hooke-card-index">
+                        DETERMINACIÓN DE LA FUERZA
+                    </span>
+
+                    <h3>Peso de las masas seleccionadas</h3>
+
+                    <p>
+                        La fuerza aplicada se obtiene a partir
+                        de la masa total considerada en el ensayo
+                        y la aceleración gravitacional.
+                    </p>
+                </div>
+
+                <div class="hooke-distance-equation">
+                    <span>F =</span>
+                    <span class="hooke-radical">m · g</span>
+                </div>
+
+            </div>
+
+
+            <p class="hooke-technical-note">
+                Para obtener la constante elástica en N/m,
+                la elongación debe expresarse en metros.
+                La medición por cámara requiere una calibración
+                espacial que relacione píxeles con unidades físicas.
+            </p>
+
+        </section>
+
+
+        <!-- 04. VISIÓN ARTIFICIAL Y ENMASCARAMIENTO -->
+        <section class="hooke-section hooke-vision-section" id="hooke-vision">
+
+            <div class="hooke-section-heading">
+                <span>03 / VISIÓN ARTIFICIAL</span>
+                <h2>De la imagen a la medición</h2>
+            </div>
+
+
+            <div class="hooke-vision-intro">
+
+                <div>
+
+                    <p class="hooke-section-intro">
+                        El procesamiento de imágenes permite
+                        localizar referencias visuales para
+                        analizar el desplazamiento del sistema.
+                    </p>
+
+                    <p>
+                        Se utiliza Python y OpenCV para identificar
+                        los marcadores rojos presentes en la imagen.
+                        El procedimiento consiste en separar esos
+                        píxeles del resto de la escena mediante
+                        una técnica denominada segmentación
+                        o enmascaramiento por color.
+                    </p>
+
+                </div>
+
+                <div class="hooke-tech-stamp">
+                    <span>TECNOLOGÍA</span>
+                    <strong>OpenCV</strong>
+                    <small>Computer Vision</small>
+                </div>
+
+            </div>
+
+
+            <!-- EXPLICACIÓN DEL ENMASCARAMIENTO -->
+            <div class="hooke-distance-card">
+
+                <div>
+
+                    <span class="hooke-card-index">
+                        ¿QUÉ ES EL ENMASCARAMIENTO?
+                    </span>
+
+                    <h3>Separar los marcadores del fondo</h3>
+
+                    <p>
+                        Una máscara es una imagen binaria en la que
+                        los píxeles que cumplen una condición
+                        determinada se representan en blanco,
+                        mientras que los demás aparecen en negro.
+                    </p>
+
+                    <p>
+                        En este caso, la condición es el color rojo.
+                        El código transforma la imagen al espacio
+                        HSV y establece dos intervalos de tonalidad
+                        para reconocer las distintas variaciones
+                        del rojo.
+                    </p>
+
+                </div>
+
+                <div class="hooke-distance-equation">
+                    <span>HSV</span>
+                    <span class="hooke-radical">
+                        H · S · V
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- SECUENCIA VISUAL DEL PROCESAMIENTO -->
+            <div class="hooke-section-heading">
+                <span>SECUENCIA DE PROCESAMIENTO</span>
+                <h2>¿Qué ocurre con la imagen?</h2>
+            </div>
+
+
+            <div class="hooke-gallery">
+
+                <figure>
+                    <img
+                        src="../img/hooke/resultados_enmascaramiento/01_imagen_original.jpg"
+                        alt="Imagen original del experimento con los marcadores">
+
+                    <figcaption>
+                        <span>01 / ENTRADA</span>
+                        Imagen original capturada
+                    </figcaption>
+                </figure>
+
+
+                <figure>
+                    <img
+                        src="../img/hooke/resultados_enmascaramiento/02_mascara_roja.png"
+                        alt="Máscara binaria de los marcadores rojos">
+
+                    <figcaption>
+                        <span>02 / MÁSCARA</span>
+                        Selección de píxeles rojos
+                    </figcaption>
+                </figure>
+
+
+                <figure>
+                    <img
+                        src="../img/hooke/resultados_enmascaramiento/04_segmentacion_color.jpg"
+                        alt="Resultado de la segmentación por color">
+
+                    <figcaption>
+                        <span>03 / SEGMENTACIÓN</span>
+                        Separación de las regiones de interés
+                    </figcaption>
+                </figure>
+
+
+                <figure>
+                    <img
+                        src="../img/hooke/resultados_enmascaramiento/03_marcadores_detectados.jpg"
+                        alt="Contornos y centroides de los marcadores detectados">
+
+                    <figcaption>
+                        <span>04 / DETECCIÓN</span>
+                        Localización de contornos y centroides
+                    </figcaption>
+                </figure>
+
+            </div>
+
+
+            <div class="hooke-vision-intro">
+
+                <div>
+
+                    <p class="hooke-section-intro">
+                        De los píxeles seleccionados
+                        a las coordenadas de los marcadores.
+                    </p>
+
+                    <p>
+                        Una vez generada la máscara, OpenCV identifica
+                        los contornos de las regiones blancas.
+                        Se seleccionan los dos contornos principales
+                        y se calculan sus centroides mediante
+                        los momentos geométricos de cada región.
+                    </p>
+
+                    <p>
+                        Los centroides permiten representar
+                        la posición de los marcadores mediante
+                        coordenadas en la imagen.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FRAGMENTO DE CÓDIGO -->
+            <div class="hooke-code-panel">
+
+                <div class="hooke-code-header">
+
+                    <div>
+                        <span class="hooke-code-dot"></span>
+                        <span class="hooke-code-dot"></span>
+                        <span class="hooke-code-dot"></span>
+                        <strong>deteccion_marcadores.py</strong>
+                    </div>
+
+                    <span>PYTHON · OPENCV</span>
+
+                </div>
+
+
+                <div class="hooke-code-content">
+<pre><code># Conversión al espacio de color HSV
+img_hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+
+# Umbrales para detectar el color rojo
+umbral_bajo1 = (170, 100, 100)
+umbral_alto1 = (179, 255, 255)
+
+umbral_bajo2 = (0, 100, 100)
+umbral_alto2 = (10, 255, 255)
+
+# Generación de máscaras
+mask1 = cv2.inRange(img_hsv, umbral_bajo1, umbral_alto1)
+mask2 = cv2.inRange(img_hsv, umbral_bajo2, umbral_alto2)
+
+mask = mask1 + mask2
+
+# Extracción de contornos
+cnts = cv2.findContours(
+    mask,
+    cv2.RETR_EXTERNAL,
+    cv2.CHAIN_APPROX_SIMPLE
+)[0]
+
+# Selección de los dos contornos principales
+cnts = sorted(
+    cnts,
+    key=cv2.contourArea,
+    reverse=True
+)[:2]</code></pre>
+                </div>
+
+
+                <div class="hooke-code-footer">
+                    <span>FRAGMENTO DEL CÓDIGO ORIGINAL</span>
+                    <span>SEGMENTACIÓN Y DETECCIÓN</span>
+                </div>
+
+            </div>
+
+
+            <!-- CÁLCULO DE LA SEPARACIÓN -->
+            <div class="hooke-distance-card">
+
+                <div>
+
+                    <span class="hooke-card-index">
+                        MEDICIÓN GEOMÉTRICA
+                    </span>
+
+                    <h3>Distancia entre centroides</h3>
+
+                    <p>
+                        A partir de las coordenadas de los dos
+                        centroides se calcula su separación
+                        mediante la distancia euclidiana.
+                        Esta información permite analizar
+                        el desplazamiento de las referencias
+                        visuales del montaje.
+                    </p>
+
+                </div>
+
+                <div class="hooke-distance-equation">
+                    <span>d =</span>
+
+                    <span class="hooke-radical">
+                        √[(x₂ − x₁)² + (y₂ − y₁)²]
+                    </span>
+                </div>
+
+            </div>
+
+
+            <p class="hooke-technical-note">
+                La distancia entre centroides se obtiene inicialmente
+                en píxeles. Para calcular la elongación física del
+                resorte es necesario relacionar esa medición con
+                una referencia inicial y aplicar el factor de
+                calibración espacial correspondiente.
+            </p>
+
+        </section>
+
+
+        <!-- 05. MI CONTRIBUCIÓN -->
+        <section class="hooke-section" id="hooke-contribucion">
+
+            <div class="hooke-section-heading">
+                <span>04 / CONTRIBUCIÓN</span>
+                <h2>Mi participación en el desarrollo</h2>
+            </div>
+
+            <p class="hooke-section-intro hooke-wide-intro">
+                Mi trabajo estuvo relacionado con componentes
+                de la infraestructura experimental y el desarrollo
+                de herramientas para la adquisición y el análisis
+                computacional de imágenes.
+            </p>
+
+
+            <div class="hooke-contribution-grid">
+
+                <article class="hooke-contribution-card">
+                    <span>01</span>
+                    <div class="hooke-contribution-icon">⌘</div>
+
+                    <h3>Infraestructura física</h3>
+
+                    <p>
+                        Participación en el desarrollo de parte
+                        de la infraestructura física del laboratorio
+                        y de sus componentes experimentales.
+                    </p>
+                </article>
+
+
+                <article class="hooke-contribution-card">
+                    <span>02</span>
+                    <div class="hooke-contribution-icon">⌖</div>
+
+                    <h3>Lectura mediante cámara</h3>
+
+                    <p>
+                        Desarrollo del código de captura y
+                        procesamiento de imágenes para identificar
+                        marcadores y obtener sus coordenadas.
+                    </p>
+                </article>
+
+
+                <article class="hooke-contribution-card">
+                    <span>03</span>
+                    <div class="hooke-contribution-icon">▤</div>
+
+                    <h3>Integración de datos</h3>
+
+                    <p>
+                        Trabajo de conexión del sistema de lectura
+                        con una base de datos para la integración
+                        de la información obtenida.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- 06. DOCUMENTACIÓN TÉCNICA -->
+        <section class="hooke-section" id="hooke-documentacion">
+
+            <div class="hooke-section-heading">
+                <span>05 / DOCUMENTACIÓN</span>
+                <h2>Arquitectura y funcionamiento</h2>
+            </div>
+
+            <p class="hooke-section-intro hooke-wide-intro">
+                Representaciones técnicas del sistema y de la
+                secuencia de operaciones del laboratorio.
+            </p>
+
+
+            <div class="hooke-gallery">
+
+                <figure>
+                    <img
+                        src="../img/hooke/diagrama-casos-uso.png"
+                        alt="Diagrama de casos de uso del laboratorio remoto">
+
+                    <figcaption>
+                        <span>01 / INTERACCIÓN</span>
+                        Diagrama de casos de uso
+                    </figcaption>
+                </figure>
+
+
+                <figure>
+                    <img
+                        src="../img/hooke/diagrama-flujo.png"
+                        alt="Diagrama de flujo del funcionamiento del laboratorio">
+
+                    <figcaption>
+                        <span>02 / PROCESO</span>
+                        Diagrama de flujo
+                    </figcaption>
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- 07. CIERRE -->
+        <section class="hooke-closing">
+
+            <span>
+                INSTRUMENTACIÓN · COMPUTACIÓN · EXPERIMENTACIÓN
+            </span>
+
+            <h2>
+                Conectar el mundo físico<br>
+                con el análisis computacional.
+            </h2>
+
+            <p>
+                Una experiencia de integración entre infraestructura
+                experimental, mecanismos de movimiento, visión
+                artificial y adquisición de datos.
+            </p>
+
+            <a href="../index.html#ingenieria">
+                ← VOLVER A INGENIERÍA
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer section-shell">
+        <a class="brand" href="../index.html">AMA<span>.</span></a>
+        <p>Angie Marylin Alegría Albán · Portafolio personal</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+
+</body>
+</html>

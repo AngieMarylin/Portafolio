@@ -1,0 +1,686 @@
+
+/* =========================================
+   NEUROCIENCIA COMPUTACIONAL
+   Página índice de trabajos prácticos
+========================================= */
+.neuro-page {
+    --neuro-bg: #080d18;
+    --neuro-panel: #101827;
+    --neuro-panel-light: #1027aa;
+    --neuro-text: #edf2ff;
+    --neuro-muted: #a2aec4;
+    --neuro-cyan: #d4840b;
+    --neuro-purple: #1407c4;
+    --neuro-line: rgba(28, 45, 194, 0.14);
+
+    position: relative;
+    overflow-x: clip;
+    overflow-y: auto;
+    background: var(--neuro-bg);
+    color: var(--neuro-text);
+}
+
+.neuro-page main {
+    position: relative;
+    z-index: 1;
+}
+
+.neuro-page .site-header {
+    position: relative;
+    z-index: 10;
+}
+
+.neuro-page .section-shell {
+    width: min(1180px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+.neuro-glow {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.15;
+}
+
+.neuro-glow-one {
+    width: 420px;
+    height: 420px;
+    top: 150px;
+    right: -170px;
+    background: #7359d8;
+}
+
+.neuro-glow-two {
+    width: 360px;
+    height: 360px;
+    top: 950px;
+    left: -180px;
+    background: #168eaa;
+}
+
+
+/* HERO */
+
+.neuro-hero {
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 65px;
+    padding-top: 85px;
+    padding-bottom: 100px;
+}
+
+.neuro-hero-copy {
+    max-width: 650px;
+}
+
+.neuro-back-link {
+    display: inline-block;
+    margin-bottom: 45px;
+    color: var(--neuro-muted);
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.neuro-back-link:hover {
+    color: var(--neuro-cyan);
+}
+
+.neuro-eyebrow {
+    margin-bottom: 18px;
+    color: var(--neuro-cyan);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.19em;
+}
+
+.neuro-hero h1 {
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(3rem, 5.4vw, 5.3rem);
+    line-height: 0.99;
+    letter-spacing: -0.065em;
+}
+
+.neuro-hero h1 span {
+    display: block;
+    color: var(--neuro-purple);
+}
+
+.neuro-hero h2 {
+    max-width: 550px;
+    margin: 28px 0 18px;
+    color: #d7e1f3;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.neuro-intro {
+    max-width: 570px;
+    color: var(--neuro-muted);
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+.neuro-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 27px;
+}
+
+.neuro-tags span,
+.neuro-card-tools span {
+    padding: 7px 12px;
+    border: 1px solid var(--neuro-line);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.035);
+    color: #c5d2e7;
+    font-size: 0.75rem;
+}
+
+.neuro-main-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 35px;
+    padding: 13px 20px;
+    border: 1px solid rgba(101, 217, 232, 0.45);
+    border-radius: 5px;
+    color: var(--neuro-cyan);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.neuro-main-button:hover {
+    background: rgba(101, 217, 232, 0.1);
+    transform: translateY(-3px);
+}
+
+.neuro-main-button span {
+    font-size: 1.15rem;
+}
+
+
+/* IMAGEN HERO */
+
+.neuro-hero-visual {
+    position: relative;
+    min-height: 460px;
+    overflow: hidden;
+    border: 1px solid var(--neuro-line);
+    border-radius: 12px;
+    background:
+        radial-gradient(circle at 50% 40%, rgba(116, 91, 214, 0.2), transparent 55%),
+        #101827;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+}
+
+.neuro-hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.88;
+}
+
+.neuro-visual-caption {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 4px;
+    background: rgba(7, 13, 25, 0.78);
+    color: #e6efff;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    backdrop-filter: blur(10px);
+}
+
+.neuro-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--neuro-cyan);
+    box-shadow: 0 0 12px var(--neuro-cyan);
+}
+
+.neuro-visual-index {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 13px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+    background: rgba(7, 13, 25, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.neuro-visual-index span {
+    color: var(--neuro-cyan);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.neuro-visual-index small {
+    color: #c1cce0;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+}
+
+
+/* CONTEXTO */
+
+.neuro-context {
+    padding-top: 65px;
+    padding-bottom: 95px;
+    border-top: 1px solid var(--neuro-line);
+}
+
+.neuro-section-heading {
+    max-width: 720px;
+    margin-bottom: 38px;
+}
+
+.neuro-section-heading h2,
+.neuro-tools-heading h2 {
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    letter-spacing: -0.045em;
+}
+
+.neuro-section-heading > p:last-child,
+.neuro-tools-heading > p:last-child {
+    max-width: 650px;
+    margin-top: 15px;
+    color: var(--neuro-muted);
+    line-height: 1.8;
+}
+
+.neuro-context-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.neuro-context-text p {
+    color: var(--neuro-muted);
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.neuro-context-text strong {
+    color: var(--neuro-text);
+}
+
+.neuro-context-note {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 25px;
+    border: 1px solid var(--neuro-line);
+    border-radius: 8px;
+    background: linear-gradient(
+        135deg,
+        rgba(167, 139, 250, 0.1),
+        rgba(101, 217, 232, 0.045)
+    );
+}
+
+.neuro-note-number {
+    color: var(--neuro-purple);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+}
+
+.neuro-context-note strong {
+    font-size: 0.95rem;
+}
+
+.neuro-context-note p {
+    margin-bottom: 0;
+    color: var(--neuro-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+
+/* TARJETAS DE TRABAJOS */
+
+.neuro-work-section {
+    padding-top: 80px;
+    padding-bottom: 110px;
+    border-top: 1px solid var(--neuro-line);
+}
+
+.neuro-work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+    margin-top: 55px;
+}
+
+.neuro-work-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--neuro-line);
+    border-radius: 9px;
+    background: var(--neuro-panel);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.neuro-work-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(101, 217, 232, 0.42);
+    box-shadow: 0 25px 55px rgba(0, 0, 0, 0.25);
+}
+
+.neuro-card-image {
+    position: relative;
+    height: 235px;
+    overflow: hidden;
+    background: var(--neuro-panel-light);
+}
+
+.neuro-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.neuro-work-card:hover .neuro-card-image img {
+    transform: scale(1.045);
+}
+
+.neuro-card-number {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: rgba(8, 13, 24, 0.8);
+    color: var(--neuro-cyan);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    backdrop-filter: blur(8px);
+}
+
+.neuro-card-content {
+    display: flex;
+    min-height: 340px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+}
+
+.neuro-card-category {
+    margin: 0 0 13px;
+    color: var(--neuro-cyan);
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.neuro-card-content h3 {
+    margin: 0 0 15px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.35rem;
+    line-height: 1.3;
+}
+
+.neuro-card-content > p:not(.neuro-card-category) {
+    margin: 0;
+    color: var(--neuro-muted);
+    font-size: 0.88rem;
+    line-height: 1.8;
+}
+
+.neuro-card-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 20px;
+}
+
+.neuro-card-tools span {
+    padding: 5px 9px;
+    font-size: 0.68rem;
+}
+
+.neuro-card-link {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 22px;
+    color: var(--neuro-cyan);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.neuro-card-link span {
+    font-size: 1.1rem;
+    transition: transform 0.25s ease;
+}
+
+.neuro-card-link:hover span {
+    transform: translate(4px, -4px);
+}
+
+
+/* HERRAMIENTAS */
+
+.neuro-tools-section {
+    padding-top: 75px;
+    padding-bottom: 95px;
+    border-top: 1px solid var(--neuro-line);
+}
+
+.neuro-tools-heading {
+    max-width: 680px;
+    margin-bottom: 40px;
+}
+
+.neuro-tools-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.neuro-tool-item {
+    display: flex;
+    min-height: 100px;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    border: 1px solid var(--neuro-line);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.neuro-tool-symbol {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    border-radius: 7px;
+    background: rgba(167, 139, 250, 0.09);
+    color: var(--neuro-purple);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.neuro-tool-item strong,
+.neuro-tool-item small {
+    display: block;
+}
+
+.neuro-tool-item strong {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.neuro-tool-item small {
+    color: var(--neuro-muted);
+    font-size: 0.72rem;
+    line-height: 1.5;
+}
+
+
+/* CIERRE */
+
+.neuro-closing {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    margin-bottom: 90px;
+    padding: 42px;
+    border: 1px solid rgba(167, 139, 250, 0.23);
+    border-radius: 9px;
+    background: linear-gradient(
+        110deg,
+        rgba(167, 139, 250, 0.11),
+        rgba(101, 217, 232, 0.045)
+    );
+}
+
+.neuro-closing h2 {
+    max-width: 650px;
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+    letter-spacing: -0.04em;
+}
+
+.neuro-back-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 18px;
+    padding: 13px 17px;
+    border: 1px solid rgba(101, 217, 232, 0.4);
+    border-radius: 5px;
+    color: var(--neuro-cyan);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: background 0.25s ease;
+}
+
+.neuro-back-button:hover {
+    background: rgba(101, 217, 232, 0.1);
+}
+
+
+/* FOOTER */
+
+.neuro-page .site-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px max(24px, calc((100% - 1180px) / 2));
+    border-top: 1px solid var(--neuro-line);
+    color: var(--neuro-muted);
+    font-size: 0.8rem;
+}
+
+.neuro-page .site-footer p {
+    margin: 0;
+}
+
+.neuro-page .site-footer a {
+    color: var(--neuro-cyan);
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+
+    .neuro-hero {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding-top: 55px;
+    }
+
+    .neuro-hero-visual {
+        min-height: 400px;
+    }
+
+    .neuro-work-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .neuro-tools-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .neuro-context-grid {
+        gap: 30px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .neuro-page .section-shell {
+        width: min(100% - 32px, 1180px);
+    }
+
+    .neuro-hero {
+        padding-top: 35px;
+        padding-bottom: 65px;
+    }
+
+    .neuro-back-link {
+        margin-bottom: 30px;
+    }
+
+    .neuro-hero h1 {
+        font-size: clamp(2.7rem, 13vw, 4rem);
+    }
+
+    .neuro-hero-visual {
+        min-height: 310px;
+    }
+
+    .neuro-context,
+    .neuro-work-section,
+    .neuro-tools-section {
+        padding-top: 60px;
+        padding-bottom: 65px;
+    }
+
+    .neuro-context-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .neuro-work-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 35px;
+    }
+
+    .neuro-card-image {
+        height: 220px;
+    }
+
+    .neuro-card-content {
+        min-height: 310px;
+    }
+
+    .neuro-tools-list {
+        grid-template-columns: 1fr;
+    }
+
+    .neuro-closing {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 60px;
+        padding: 27px;
+    }
+
+    .neuro-page .site-footer {
+        padding: 22px 16px;
+    }
+}

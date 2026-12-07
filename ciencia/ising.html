@@ -1,0 +1,889 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Modelo de Ising | Angie Marylin Alegría Albán</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/ising.css">
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body class="ising-page">
+
+<div class="paint paint-one"></div>
+<div class="grain"></div>
+
+<header class="site-header">
+    <a class="brand" href="../index.html">AMA<span>.</span></a>
+
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+
+    <nav class="main-nav">
+        <a href="../index.html">Inicio</a>
+        <a href="../index.html#ciencia">Ciencia</a>
+        <a href="../index.html#ingenieria">Ingeniería</a>
+        <a href="../index.html#innovacion">Innovación</a>
+        <a href="../index.html#arte">Arte</a>
+        <a href="../index.html#contacto">Contacto</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- PORTADA -->
+
+    <section class="ising-hero section-shell">
+
+        <div class="ising-hero-copy">
+
+            <p class="eyebrow">FÍSICA COMPUTACIONAL · PYTHON</p>
+
+            <h1>
+                Modelo de Ising
+                <span>.</span>
+            </h1>
+
+            <h2>Dinámica crítica y comportamiento colectivo</h2>
+
+            <p>
+                Estudio computacional de un sistema bidimensional
+                de espines mediante dinámica de Monte Carlo,
+                explorando la influencia de la temperatura y
+                el tamaño del sistema en sus propiedades físicas.
+            </p>
+
+            <div class="ising-tags">
+                <span>Python</span>
+                <span>Monte Carlo</span>
+                <span>Mecánica estadística</span>
+                <span>Neurociencia computacional</span>
+            </div>
+
+        </div>
+
+        <!-- VISUALIZACIÓN ANIMADA -->
+
+        <div class="ising-simulation-card">
+
+            <div class="ising-simulation-header">
+
+                <div>
+                    <span class="ising-live-dot"></span>
+                    <span>VISUALIZACIÓN DE CONFIGURACIONES</span>
+                </div>
+
+                <span id="isingTemperatureLabel">T = 1.0</span>
+
+            </div>
+
+            <div class="ising-image-stage">
+
+                <img
+                    id="isingSpinImage"
+                    src="../img/ising/ising-t1.png"
+                    alt="Configuración de espines del modelo de Ising a temperatura 1"
+                >
+
+                <div class="ising-image-overlay">
+                    <span id="isingStateLabel">ESTADO ORDENADO</span>
+                </div>
+
+            </div>
+
+            <div class="ising-simulation-controls">
+
+                <button
+                    type="button"
+                    id="isingPrevious"
+                    aria-label="Configuración anterior">
+                    &#10094;
+                </button>
+
+                <div class="ising-play-controls">
+
+                    <button
+                        type="button"
+                        id="isingPlay"
+                        aria-label="Reproducir evolución">
+                        PAUSAR
+                    </button>
+
+                    <div class="ising-progress">
+                        <span id="isingProgress"></span>
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="isingNext"
+                    aria-label="Siguiente configuración">
+                    &#10095;
+                </button>
+
+            </div>
+
+            <div class="ising-temperature-selector">
+
+                <button class="ising-temp active" data-index="0" type="button">1.0</button>
+                <button class="ising-temp" data-index="1" type="button">2.0</button>
+                <button class="ising-temp" data-index="2" type="button">2.4</button>
+                <button class="ising-temp" data-index="3" type="button">3.0</button>
+                <button class="ising-temp" data-index="4" type="button">5.0</button>
+
+            </div>
+
+          <p class="ising-animation-note">
+    Secuencia visual de configuraciones obtenidas a diferentes
+    temperaturas. Selecciona una temperatura o reproduce la secuencia.
+</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCCIÓN -->
+
+    <section class="ising-section section-shell">
+
+        <div class="ising-section-heading">
+            <span>01 / FUNDAMENTO</span>
+            <h2>Un sistema de espines</h2>
+        </div>
+
+        <div class="ising-intro-grid">
+
+            <div>
+                <p>
+                    El modelo de Ising es un modelo físico utilizado
+                    para estudiar sistemas ferromagnéticos y
+                    transiciones de fase. En su versión bidimensional,
+                    los espines se distribuyen en una red y pueden
+                    adoptar dos orientaciones posibles.
+                </p>
+
+                <p>
+                    En este proyecto se estudió la evolución del sistema
+                    bajo diferentes temperaturas, utilizando condiciones
+                    de contorno periódicas y sin campo externo.
+                </p>
+            </div>
+
+            <div class="ising-equation">
+                <span>ENERGÍA DEL SISTEMA</span>
+                <div>
+                     <img
+                    id="ising-equation-image"
+                    src="../img/EcuacionMontecarlo.PNG"
+                    alt="Ecuación de Monte Carlo"
+                >
+                </div>
+                <small>
+                    Interacción entre primeros vecinos.
+                </small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- METODOLOGÍA -->
+
+    <section class="ising-section ising-method-section">
+
+        <div class="section-shell">
+
+            <div class="ising-section-heading">
+                <span>02 / METODOLOGÍA</span>
+                <h2>Dinámica Monte Carlo</h2>
+            </div>
+
+            <p class="ising-section-description">
+                La simulación implementada en Python utiliza intentos
+                de inversión de espines y un criterio probabilístico
+                para aceptar los cambios de energía.
+            </p>
+
+            <div class="ising-method-grid">
+
+                <article>
+                    <span>01</span>
+                    <h3>Selección</h3>
+                    <p>Selección aleatoria de posiciones de la red.</p>
+                </article>
+
+                <article>
+                    <span>02</span>
+                    <h3>Inversión</h3>
+                    <p>Propuesta de cambio en la orientación del espín.</p>
+                </article>
+
+                <article>
+                    <span>03</span>
+                    <h3>Evaluación</h3>
+                    <p>Cálculo de la diferencia de energía del sistema.</p>
+                </article>
+
+                <article>
+                    <span>04</span>
+                    <h3>Aceptación</h3>
+                    <p>Decisión probabilística según la temperatura.</p>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESULTADOS -->
+
+    <section class="ising-section section-shell">
+
+        <div class="ising-section-heading">
+            <span>03 / RESULTADOS</span>
+            <h2>El comportamiento del sistema</h2>
+        </div>
+
+        <p class="ising-section-description">
+            Análisis de la magnetización, la susceptibilidad magnética
+            y los efectos del tamaño finito.
+        </p>
+
+        <div class="ising-results-grid">
+
+            <article class="ising-result-card ising-result-wide">
+                <div>
+                    <span>FIGURA 09 · INFORME ORIGINAL</span>
+                    <h3>Magnetización por espín</h3>
+                    <p>Magnetización en función de la temperatura.</p>
+                </div>
+
+                <img
+                    src="../img/ising/magnetizacion-temperatura.png"
+                    alt="Gráfica de magnetización por espín frente a temperatura"
+                >
+            </article>
+
+            <article class="ising-result-card">
+                <div>
+                    <span>FIGURA 12 · INFORME ORIGINAL</span>
+                    <h3>Susceptibilidad magnética</h3>
+                    <p>Comportamiento de la susceptibilidad al variar la temperatura.</p>
+                </div>
+
+                <img
+                    src="../img/ising/susceptibilidad-temperatura.png"
+                    alt="Gráfica de susceptibilidad magnética frente a temperatura"
+                >
+            </article>
+
+            <article class="ising-result-card">
+                <div>
+                    <span>FIGURA 10 · INFORME ORIGINAL</span>
+                    <h3>Efectos de tamaño finito</h3>
+                    <p>Comparación de la magnetización para diferentes tamaños de red.</p>
+                </div>
+
+                <img
+                    src="../img/ising/efectos-tamano-finito.png"
+                    alt="Comparación de efectos de tamaño finito"
+                >
+            </article>
+
+            <article class="ising-result-card">
+                <div>
+                    <span>FIGURA 13 · INFORME ORIGINAL</span>
+                    <h3>Magnetización y tamaño</h3>
+                    <p>Comparación entre diferentes dimensiones del sistema.</p>
+                </div>
+
+                <img
+                    src="../img/ising/magnetizacion-tamanos.png"
+                    alt="Magnetización para diferentes tamaños del sistema"
+                >
+            </article>
+
+            <article class="ising-result-card">
+                <div>
+                    <span>FIGURA 14 · INFORME ORIGINAL</span>
+                    <h3>Susceptibilidad y tamaño</h3>
+                    <p>Variación de la susceptibilidad según el tamaño de red.</p>
+                </div>
+
+                <img
+                    src="../img/ising/susceptibilidad-tamanos.png"
+                    alt="Susceptibilidad para diferentes tamaños del sistema"
+                >
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- DOCUMENTACIÓN -->
+
+    <section class="ising-section ising-documentation section-shell">
+
+        <div class="ising-section-heading">
+            <span>04 / DESARROLLO</span>
+            <h2>Investigación y documentación</h2>
+        </div>
+
+     
+            <section class="ising-document-section">
+
+                <!-- Presentación del documento -->
+                <div class="ising-document-card">
+
+                    <div class="ising-pdf-icon">
+                        <i class="bi bi-file-earmark-pdf-fill"></i>
+                        <span>PDF</span>
+                    </div>
+
+                    <div class="ising-document-info">
+                        <span class="ising-document-label">
+                            TRABAJO FINAL · 2022
+                        </span>
+
+                        <h3>Modelo con dinámica crítica</h3>
+
+                        <p>
+                            Informe académico de Neurociencia Computacional,
+                            con desarrollo metodológico, resultados,
+                            discusión y bibliografía.
+                        </p>
+
+                        <div class="ising-document-meta">
+                            <span>DOCUMENTO ACADÉMICO</span>
+                            <span>FORMATO PDF</span>
+                        </div>
+                    </div>
+
+                    
+                </div>
+
+                <!-- Visor integrado -->
+                
+            <div class="ising-document-viewer">
+
+                <div class="ising-viewer-header">
+                    <div>
+                        <span>VISTA DEL DOCUMENTO</span>
+                        <small>Informe académico · TP4</small>
+                    </div>
+
+                    <a href="../documentos/TP4.pdf"
+                    target="_blank"
+                    rel="noopener">
+                        ABRIR PDF ↗
+                    </a>
+                </div>
+
+                <!-- CONTROLES DEL VISOR -->
+                <div class="pdf-toolbar">
+
+                    <div class="pdf-navigation">
+                        <button type="button" id="pdfPrevious" aria-label="Página anterior">
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
+
+                        <span>
+                            Página
+                            <strong id="pdfCurrentPage">1</strong>
+                            de
+                            <strong id="pdfTotalPages">--</strong>
+                        </span>
+
+                        <button type="button" id="pdfNext" aria-label="Página siguiente">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="pdf-zoom">
+                        <button type="button" id="pdfZoomOut" aria-label="Reducir zoom">
+                            <i class="bi bi-dash-lg"></i>
+                        </button>
+
+                        <span id="pdfZoomLevel">100%</span>
+
+                        <button type="button" id="pdfZoomIn" aria-label="Aumentar zoom">
+                            <i class="bi bi-plus-lg"></i>
+                        </button>
+
+                        <button type="button" id="pdfFitWidth">
+                            AJUSTAR
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- ÁREA DE VISUALIZACIÓN -->
+                <div class="pdf-canvas-container" id="pdfCanvasContainer">
+                    <div id="pdfLoading">Cargando documento...</div>
+
+                    <canvas id="pdfCanvas"></canvas>
+                </div>
+
+                <div id="pdfError" class="pdf-error" hidden>
+                    No se pudo cargar el documento. Puedes abrirlo directamente
+                    mediante el enlace superior.
+                </div>
+
+            </div>
+
+            </section>
+            
+
+<!-- VENTANA DE CÓDIGO PYTHON -->
+<div class="ising-code-section">
+
+    <div class="ising-code-heading">
+        <div>
+            <span class="ising-document-label">IMPLEMENTACIÓN COMPUTACIONAL</span>
+            <h3>El código detrás del modelo</h3>
+            <p>
+                Estructura de la red de espines, cálculo de observables
+                y dinámica de simulación mediante el método de Monte Carlo.
+            </p>
+        </div>
+
+        <span class="ising-code-label">PYTHON</span>
+    </div>
+
+    <div class="ising-code-window">
+
+        <div class="ising-code-window-header">
+            <div class="ising-code-file">
+                <span class="ising-code-dot"></span>
+                <span>ising.py</span>
+            </div>
+
+            <span class="ising-code-type">CÓDIGO FUENTE</span>
+        </div>
+
+        <div class="ising-code-scroll">
+            <pre><code id="isingSourceCode">import random
+                import math
+                import matplotlib.pyplot as plt
+                from matplotlib import pyplot
+                import numpy as np
+                from matplotlib import colors
+                from numpy import var
+
+
+                class Lattice:
+                    def __init__(self,sideLength):
+                        self.temperature = 1.0
+                        self.coupling = 1.0
+                        self.sideLength = sideLength
+                        self.numSpins = sideLength * sideLength
+                        self.matrix = [[math.pow(1.0,j) for j in range(sideLength)]for i in range(sideLength)]
+                        self.aveSpin = []
+                        self.latticeEnergy = []
+                        self.moment = 1.0
+                        self.spinPairCorr = []
+
+
+                    def getSideLength(self):
+                        return self.sideLength
+                    def getMatrix(self):
+                        return self.matrix
+                    def setTemperature(self,newTemperature):
+                        self.temperature = newTemperature    
+                    def getTemperature(self):
+                        return self.temperature
+                    def setCoupling(self,newCoupling):
+                        self.coupling = newCoupling
+                    def getCoupling(self):
+                        return self.coupling
+                                
+
+                    def calcTotalEnergy(self):
+                        energySum = 0.0
+                        for i in range(0,self.getSideLength()):
+                            for j in range(0,self.getSideLength()):
+                                energySum = energySum - self.getMatrix()[i][j] * self.getMatrix()[i-1][j]
+                                energySum = energySum - self.getMatrix()[i][j] * self.getMatrix()[i-self.getSideLength()+1][j]
+                                energySum = energySum - self.getMatrix()[i][j] * self.getMatrix()[i][j-1]
+                                energySum = energySum - self.getMatrix()[i][j] * self.getMatrix()[i][j-self.getSideLength()+1]
+                        energySum = energySum * (self.getCoupling() / 2.0)
+                        return energySum
+
+                    def calcMagnetization(self):
+                        magnetization = 0.0
+                        for i in range(0, self.getSideLength()):
+                            for j in range(0, self.getSideLength()):
+                                magnetization = magnetization + self.getMatrix()[i][j]
+                        return (magnetization) #/ (math.pow(self.getSideLength(),2))
+
+                    
+
+                    def spinPair(self,distance):
+                        spinpair = 0.0
+                        for i in range(0, self.getSideLength()):  
+                            for j in range(0, self.getSideLength()):
+                                if int(i + distance) >= int(self.getSideLength()):             
+                                    ineighbor = (i + distance) - self.getSideLength()     
+                                else: ineighbor = (i + distance)
+                                spinpair = spinpair + self.getMatrix()[i][j] * self.getMatrix()[ineighbor][j]
+                                if int(j + distance) >= int(self.getSideLength()):          
+                                    jneighbor = (j + distance) - self.getSideLength()         
+                                else: jneighbor = (j + distance)                           
+                                spinpair = spinpair + self.getMatrix()[i][j] * self.getMatrix()[i][jneighbor]                                                        
+                        normSpinPair = spinpair / (2*math.pow(self.getSideLength(),2))         
+                        return normSpinPair                                       
+
+
+
+                    def getRandomSpin(self):
+                        randomX = int(random.uniform(0,1)*self.getSideLength())
+                        randomY = int(random.uniform(0,1)*self.getSideLength())
+                        randomSpin = [randomX, randomY]
+                        return randomSpin
+
+                    def flipSpin(self,randSpin):
+                        self.getMatrix()[randSpin[0]][randSpin[1]] = (-1.0) * self.getMatrix()[randSpin[0]][randSpin[1]]
+
+                    def calcDifferenceInEnergy(self,randSpin):
+                        randSpinE = 0.0
+                        randSpinE = randSpinE - self.getMatrix()[randSpin[0]][randSpin[1]] * self.getMatrix()[randSpin[0]-1][randSpin[1]]
+                        randSpinE = randSpinE - self.getMatrix()[randSpin[0]][randSpin[1]] * self.getMatrix()[randSpin[0]-self.getSideLength()+1][randSpin[1]]
+                        randSpinE = randSpinE - self.getMatrix()[randSpin[0]][randSpin[1]] * self.getMatrix()[randSpin[0]][randSpin[1]-1]
+                        randSpinE = randSpinE - self.getMatrix()[randSpin[0]][randSpin[1]] * self.getMatrix()[randSpin[0]][randSpin[1]-self.getSideLength()+1]
+                        randSpinE = randSpinE * (2.0) * self.getCoupling()
+                            #randSpinE = randSpinE * self.getCoupling()
+                        return randSpinE
+                    
+                    def calcDifferenceInMagnetization(self,randSpin):
+                        aveSpin = 2*self.getMatrix()[randSpin[0]][randSpin[1]] / math.pow(self.getSideLength(),2)
+                        return aveSpin
+
+                    def accumulateStatistics(self,iStep,energyOfStep,magnetizationOfStep,spinPairCorrOfStep):
+                        #increment histograms for energy, call sum of spins, etc.
+                        aveSpinOfStep = [iStep,magnetizationOfStep]
+                        self.aveSpin.append(aveSpinOfStep)
+                        latticeEnergyOfStep = [iStep,energyOfStep]
+                        self.latticeEnergy.append(latticeEnergyOfStep)
+                        spinPairCorrValue = [iStep,spinPairCorrOfStep]
+                        self.spinPairCorr.append(spinPairCorrValue)
+                    def printMatrix(self):
+                        for i in range(0, self.sideLength):
+                            
+                            for j in range(0, self.sideLength):
+                                print(i)
+                                print(j)
+                                print("uno a uno",str(self.matrix[i][j]))
+                                
+                    def printMtarixfils(self):
+                    for i in range(0, self.sideLength):
+                        print("fila#",i)
+                        print(self.matrix[i][0:self.sideLength])
+                        
+                    def figmatrix(self):
+                        pyplot.figure(figsize=(self.sideLength+1,self.sideLength+1))
+                        colormap = colors.ListedColormap(["black","red"])
+                        pyplot.imshow(self.matrix, cmap=colormap)
+                        pyplot.show()
+                        
+                # entregando este problema a
+
+                    #print("termina impresion")
+                    
+                                
+                def cambiomagnetizacion(self):
+                        Lattice.calcMagnetization()	             
+
+                def MonteCarloSim(nCycles,sideLength,temperature,coupling):
+                    lattice = Lattice(sideLength)
+                    lattice.setTemperature(temperature)
+                    lattice.setCoupling(coupling)
+                    nSpins = 1 
+                    acceptedMoves = 0.0
+                    attemptedMoves = 0.0
+                    oldEnergy = lattice.calcTotalEnergy()
+                    oldMagnetization = lattice.calcMagnetization()
+                    randomSpin = []
+                    sampleTime = 1000
+                    distance = 8
+                    #print("matriz 1")
+                    #lattice.printMatrix()
+                    for i in range(0,int(nCycles)):
+                        del randomSpin[:]
+                        deltaE = 0.0
+                        deltaS = 0.0
+                        if (i % sampleTime) == 0:
+                            spinPairCorrOfStep = lattice.spinPair(distance)
+                            lattice.accumulateStatistics(i,oldEnergy,oldMagnetization,spinPairCorrOfStep)
+                        for j in range(0,nSpins):
+                            attemptedMoves = attemptedMoves + 1
+                            randomSpin.append(lattice.getRandomSpin())
+                        for j in range(0, len(randomSpin)):   
+                            lattice.flipSpin(randomSpin[j])
+                            deltaE = deltaE + lattice.calcDifferenceInEnergy(randomSpin[j])
+                            deltaS = deltaS + lattice.calcDifferenceInMagnetization(randomSpin[j])
+                        newEnergy = oldEnergy + deltaE
+                        newMagnetization = oldMagnetization + deltaS
+
+                        if newEnergy > oldEnergy:
+                            ranNum = random.uniform(0,1)
+                            if ranNum <= math.exp(-(1.0/lattice.getTemperature())*(newEnergy - oldEnergy)):
+                                acceptedMoves = acceptedMoves + 1*nSpins
+                                oldEnergy = newEnergy
+                                oldMagnetization = newMagnetization
+                                
+                            else:
+                                #newEnergy is to large to be accepted, revert back to oldLattice
+                                for j in range(0, len(randomSpin)):
+                                    lattice.flipSpin(randomSpin[j])
+                                oldEnergy = newEnergy - deltaE
+                                oldMagnetization = newMagnetization - deltaS
+                        else:
+                            #newEnergy is less than oldEnergy therefore keep the new configuration
+                            acceptedMoves = acceptedMoves + 1*nSpins
+                            oldEnergy = newEnergy
+                            oldMagnetization = newMagnetization
+                            
+                        if (i % 100000) ==0:
+                            print ("nSpins used = ",nSpins)
+                            print ("efficiency = ", acceptedMoves / attemptedMoves)
+                            if (acceptedMoves / attemptedMoves) > 0.50:
+                                nSpins = nSpins + 1
+                            else:
+                                if nSpins > 1:
+                                    nSpins = nSpins - 1
+                            print ("energy of lattice = ", oldEnergy)
+                            print ("magnetization of lattice = ", oldMagnetization)
+                            print ("%complete = ", (i/nCycles)*100)
+                            acceptedMoves = 0.0
+                            attemptedMoves = 0.0
+                        
+                        if (i % (nCycles-1)) == 0 and (i != 0):
+                            print("ciclo #", i)
+                            #print("matriz uno a uno")
+                            #lattice.printMatrix()
+                            print("matriz filas")
+                            #lattice.printMtarixfils()
+                            #lattice.figmatrix()
+                            print("magnetización ", lattice.calcMagnetization())
+                            spinPairCorrFile = open('spinPairCorr','w')
+                            aveSpinFile = open('aveSpin', 'w')
+                            latticeEnergyFile = open('latticeEnergy', 'w')
+                            for i in range(0, len(lattice.latticeEnergy)):
+                                aveSpinFile.write(str(lattice.aveSpin[i][0])+"\t"+str(lattice.aveSpin[i][1]))
+                                aveSpinFile.write("\n")
+                                latticeEnergyFile.write(str(lattice.latticeEnergy[i][0])+"\t"+str(lattice.latticeEnergy[i][1]))
+                                latticeEnergyFile.write("\n")
+                                spinPairCorrFile.write(str(lattice.spinPairCorr[i][0])+"\t"+str(lattice.spinPairCorr[i][1]))
+                                spinPairCorrFile.write("\n")
+                    return  lattice.calcMagnetization()
+                                                    
+                            #print (lattice.aveSpin)
+
+
+
+
+
+                def TestRanNumGen(nTrials, nBins):
+                    #Create and zero histrogram for random numbers
+                    ranNumHist = []
+                    for i in range(0, nBins):
+                        ranNumHist.append(0)
+                    #Populate histogram by generating random numbers and casting into histogram
+                    for i in range(0, nTrials):
+                        ranNumHist[int(random.uniform(0,1)*nBins)]+=1
+                    #Plot results
+                    binIndex = []
+                    binCount = []
+                    for i in range(0, len(ranNumHist)):
+                        binIndex.append(i*(1/float(nBins)))
+                        binCount.append((ranNumHist[i]/float(nTrials)*nBins))
+                    plt.plot(binIndex,binCount)
+                    plt.ylabel('bin weighted fractional selection')
+                    plt.xlabel('x-value')
+                    plt.show()
+                    return 
+
+                def CalcVar(Vect):    
+                    Sal=var(Vect)
+                    return Sal 
+
+
+                def Calsucept(VM, Temp, sideLength ):
+                    
+                    Num=var(VM)
+                    den=Temp*(math.pow(sideLength,2))
+                    Sucep=Num/den
+                    return Sucep
+
+                #MonteCarloSim(1E6,20,2.2,1)
+                #print("valor de tfr", tfr)
+                #   print("mj",mj)
+
+
+                #tfr=[]
+                #derd=[]
+                #for i in range(30):
+                #  T = 1 + 0.1 * i
+                #  tfr.append(T)
+                #  mj=MonteCarloSim(1E6,100,T,1)
+                #  derd.append(mj)
+                #print("derd",derd)
+                #plt.plot(tfr,derd,"xr")  
+                #plt.ylabel('Magnetización m')
+                #plt.xlabel('Temperatura')  
+                #plt.show()
+
+
+
+                #Vtemp=[]
+                #VMs=[]
+                #Vscp=[]
+                #Vvar=[]
+                #for i in range(20):
+                #  T = 3 + 0.5* i
+                # Vtemp.append(T)
+                
+                # Mag=MonteCarloSim(1E6,100,T,1)
+                # VMs.append(Mag)
+                # scp=Calsucept(VMs,T,100)
+                # Vscp.append(scp)
+                
+                # print("suceptibilidad", Vscp)
+                # print("temperatura", Vtemp)
+                # Vvar.append(var(VMs))
+                #plt.plot(Vtemp,Vscp,"xr") 
+                #plt.ylabel('Suceptibilidad')
+                #plt.xlabel('Temperatura')  
+                #plt.show()
+
+
+
+                VMs8=[]
+                Vscp8=[]
+                VMs16=[]
+                Vscp16=[]
+                VMs32=[]
+                Vscp32=[]
+                VMs64=[]
+                Vscp64=[]
+                VMs128=[]
+                Vscp128=[]
+                T=[1.0,2.4,2.5,2.6, 10] 
+                n=[8,16,32,64,128]
+
+                for t in T:
+                    VMs8.append(MonteCarloSim(1E6,8,t,1))
+                    Vscp8.append(Calsucept(VMs8,t,8))
+                    VMs16.append(MonteCarloSim(1E6,16,t,1))
+                    Vscp16.append(Calsucept(VMs16,t,16))
+                    VMs32.append(MonteCarloSim(1E6,32,t,1))
+                    Vscp32.append(Calsucept(VMs32,t,32))
+                    VMs64.append(MonteCarloSim(1E6,64,t,1))
+                    Vscp64.append(Calsucept(VMs64,t,64))
+                    VMs128.append(MonteCarloSim(1E6,128,t,1))
+                    Vscp128.append(Calsucept(VMs128,t,128))
+
+                print(" T", T)
+                print("n8",VMs8)
+                print("n16",VMs16)
+                print("n32",VMs32)
+                print("n64",VMs64)
+                print("n128",VMs128)
+
+                #fig, ax = plt.subplots(3, 2, sharey = True)
+
+                #ax[0,0].plot(T,VMs8,"x--",lw=1,ms = 3,label="n=8") 
+                #ax[0,1].plot(T,VMs16,"x--",lw=1,ms = 3,label="n=16")
+                #ax[1,0].plot(T,VMs32,"x--",lw=1,ms = 3,label="n=32") 
+                #ax[1,1].plot(T,VMs64,"x--",lw=1,ms = 3,label="n=64") 
+                #ax[2,1].plot(T,VMs128,"x--",lw=1,ms = 3,label="n=128") 
+                #plt.ylabel('Magnetización')
+                #plt.xlabel('Temperatura')  
+                #plt.title("Mangetizacion Vs temperatura para diferentes tamaños del sistema")
+                #plt.legend()
+                #plt.show()
+
+
+                #plt.plot(T,Vscp8,"x--",lw=1,ms = 3,label="n=8") 
+                #plt.plot(T,Vscp16,"x--",lw=1,ms = 3,label="n=16")
+                #plt.plot(T,Vscp32,"x--",lw=1,ms = 3,label="n=32") 
+                #plt.plot(T,Vscp64,"x--",lw=1,ms = 3,label="n=64") 
+                #plt.plot(T,Vscp128,"x--",lw=1,ms = 3,label="n=128") 
+                #plt.ylabel('Suceptibilidad')
+                #plt.xlabel('Temperatura')  
+                #plt.title("Suceptibilidad Vs temperatura para diferentes tamaños del sistema")
+                #plt.legend()
+                #plt.show()
+                #plt.plot(T,Vscp8,"xr") 
+                #plt.ylabel('Suceptibilidad')
+                #plt.xlabel('Temperatura')  
+                #plt.show()
+
+
+                    
+
+
+                # print("suceptibilidad", Vscp)
+                # print("temperatura", Vtemp)
+                # 
+                #plt.plot(T,Vscp,"xr") 
+                #plt.ylabel('Suceptibilidad')
+                #plt.xlabel('Temperatura')  
+                #plt.show()
+
+
+
+                print("final")
+                #TestRanNumGen(1000000,100)
+
+
+            </code></pre>
+                    </div>
+
+        <div class="ising-code-window-footer">
+            <span>MODELO DE ISING</span>
+            <span>IMPLEMENTACIÓN EN PYTHON</span>
+        </div>
+
+    </div>
+
+</div>
+
+       
+
+    </section>
+
+</main>
+
+
+<footer class="site-footer section-shell">
+
+    <a class="brand" href="../index.html">AMA<span>.</span></a>
+
+    <p>Angie Marylin Alegría Albán · Portafolio personal</p>
+
+    <a href="../index.html" class="text-link">← Volver al inicio</a>
+
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/ising.js"></script>
+<script src="../js/pdf-viewer.js"></script>
+
+</body>
+</html>

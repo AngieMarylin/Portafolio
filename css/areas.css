@@ -1,0 +1,183 @@
+
+/* ==========================
+   PÁGINAS DE ÁREAS
+========================== */
+
+.area-page {
+    min-height: 100vh;
+}
+
+.area-hero {
+    position: relative;
+    padding: 125px 9% 90px;
+    overflow: hidden;
+}
+
+.area-kicker,
+.area-section-heading > span {
+    color: #f39a54;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.area-hero h1 {
+    max-width: 900px;
+    margin: 28px 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 1.02;
+}
+
+.area-hero h1 span {
+    display: block;
+    color: #f39a54;
+}
+
+.area-hero p {
+    max-width: 670px;
+    color: #bac2cb;
+    font-size: 1.08rem;
+    line-height: 1.85;
+}
+
+.area-index {
+    display: inline-block;
+    margin-top: 35px;
+    color: #8d98a5;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+}
+
+.area-projects {
+    padding: 65px 9% 110px;
+}
+
+.area-section-heading {
+    margin-bottom: 38px;
+}
+
+.area-section-heading h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-top: 13px;
+}
+
+.area-project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.area-project-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform .35s ease, border-color .35s ease;
+}
+
+.area-project-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(243,154,84,0.6);
+}
+
+.area-project-image {
+    position: relative;
+    height: 290px;
+    overflow: hidden;
+}
+
+.area-project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.area-project-card:hover img {
+    transform: scale(1.05);
+}
+
+.project-number {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    padding: 9px 13px;
+    color: white;
+    background: rgba(10,15,22,0.8);
+    border-radius: 30px;
+    font-size: .8rem;
+}
+
+.area-project-info {
+    padding: 28px;
+}
+
+.area-project-info > span:first-child {
+    color: #f39a54;
+    font-size: .7rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.area-project-info h3 {
+    margin: 15px 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.7rem;
+}
+
+.area-project-info p {
+    color: #aeb8c3;
+    line-height: 1.8;
+    font-size: .95rem;
+}
+
+.project-visit {
+    display: inline-block;
+    margin-top: 20px;
+    color: #f39a54;
+    font-weight: 600;
+}
+
+.area-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 30px 9%;
+    border-top: 1px solid rgba(255,255,255,.1);
+    color: #9ba5b1;
+    font-size: .85rem;
+}
+
+.area-footer a {
+    color: #f39a54;
+    text-decoration: none;
+}
+
+@media (max-width: 750px) {
+    .area-hero {
+        padding: 95px 7% 65px;
+    }
+
+    .area-projects {
+        padding: 50px 7% 75px;
+    }
+
+    .area-project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .area-project-image {
+        height: 240px;
+    }
+
+    .area-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

@@ -1,0 +1,1219 @@
+
+/* =====================================================
+   LABORATORIO REMOTO · LEY DE HOOKE
+   Identidad: laboratorio científico + tecnología
+===================================================== */
+
+.hooke-page {
+    --hooke-bg: #0b1420;
+    --hooke-panel: #111e2d;
+    --hooke-panel-light: #172638;
+    --hooke-cyan: #65d9e8;
+    --hooke-blue: #65b7e8;
+    --hooke-purple: #a78bfa;
+    --hooke-text: #edf3f8;
+    --hooke-muted: #a4b1c2;
+    --hooke-border: rgba(190, 208, 230, 0.14);
+
+    color: var(--hooke-text);
+}
+
+.hooke-main {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    padding-bottom: 50px;
+}
+
+.hooke-page * {
+    box-sizing: border-box;
+}
+
+.hooke-page a {
+    text-decoration: none;
+}
+
+.hooke-page img,
+.hooke-page video {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* =====================================================
+   01. HERO
+===================================================== */
+
+.hooke-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 0.95fr;
+    align-items: center;
+    gap: 65px;
+
+    width: min(1200px, calc(100% - 60px));
+    margin: 0 auto;
+    padding: 155px 0 90px;
+}
+
+.hooke-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 5%;
+    left: -15%;
+    width: 500px;
+    height: 500px;
+
+    background: radial-gradient(
+        circle,
+        rgba(101, 217, 232, 0.09),
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+.hooke-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--hooke-cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hooke-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--hooke-cyan);
+    box-shadow: 0 0 12px var(--hooke-cyan);
+}
+
+.hooke-project-number {
+    margin: 36px 0 15px;
+
+    color: var(--hooke-muted);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.hooke-hero h1 {
+    margin: 0;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(2.8rem, 5.3vw, 5.2rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.065em;
+}
+
+.hooke-hero h1 span {
+    color: var(--hooke-cyan);
+}
+
+.hooke-hero-description {
+    max-width: 560px;
+    margin: 28px 0;
+
+    color: var(--hooke-muted);
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+.hooke-hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 32px;
+}
+
+.hooke-hero-tags span {
+    padding: 8px 12px;
+
+    color: #b8c9d9;
+    background: rgba(101, 217, 232, 0.06);
+    border: 1px solid rgba(101, 217, 232, 0.18);
+    border-radius: 5px;
+
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+.hooke-primary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+
+    padding: 15px 20px;
+
+    color: #07131d;
+    background: var(--hooke-cyan);
+    border: 1px solid var(--hooke-cyan);
+    border-radius: 5px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    transition: 0.3s ease;
+}
+
+.hooke-primary-link:hover {
+    background: transparent;
+    color: var(--hooke-cyan);
+}
+
+.hooke-primary-link span {
+    font-size: 18px;
+}
+
+
+/* HERO VIDEO */
+
+.hooke-hero-visual {
+    min-width: 0;
+}
+
+.hooke-visual-frame {
+    padding: 12px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(101, 217, 232, 0.13),
+        rgba(167, 139, 250, 0.06),
+        rgba(17, 30, 45, 0.95)
+    );
+
+    border: 1px solid rgba(101, 217, 232, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+}
+
+.hooke-frame-top,
+.hooke-frame-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 10px 4px;
+
+    color: #91a6b9;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hooke-hero-video {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+
+    background: #070d14;
+    border-radius: 5px;
+}
+
+.hooke-visual-caption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 20px;
+
+    color: var(--hooke-muted);
+    font-size: 11px;
+}
+
+.hooke-caption-line {
+    width: 30px;
+    height: 1px;
+    background: var(--hooke-cyan);
+}
+
+
+/* =====================================================
+   DATOS DEL PROYECTO
+===================================================== */
+
+.hooke-project-data {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    width: min(1200px, calc(100% - 60px));
+    margin: 0 auto 100px;
+
+    border-top: 1px solid var(--hooke-border);
+    border-bottom: 1px solid var(--hooke-border);
+}
+
+.hooke-project-data > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    padding: 24px 20px;
+    border-right: 1px solid var(--hooke-border);
+}
+
+.hooke-project-data > div:first-child {
+    padding-left: 0;
+}
+
+.hooke-project-data > div:last-child {
+    border-right: none;
+}
+
+.hooke-project-data span {
+    color: var(--hooke-cyan);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hooke-project-data strong {
+    color: var(--hooke-text);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/* =====================================================
+   SECCIONES GENERALES
+===================================================== */
+
+.hooke-section {
+    width: min(1200px, calc(100% - 60px));
+    margin: 0 auto;
+    padding: 55px 0 100px;
+    scroll-margin-top: 100px;
+}
+
+.hooke-section-heading {
+    margin-bottom: 45px;
+}
+
+.hooke-section-heading > span {
+    display: block;
+    margin-bottom: 15px;
+
+    color: var(--hooke-cyan);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hooke-section-heading h2 {
+    margin: 0;
+
+    color: var(--hooke-text);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+}
+
+.hooke-section-intro {
+    max-width: 680px;
+    color: #d1dce6;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.hooke-wide-intro {
+    max-width: 760px;
+    margin-bottom: 40px;
+}
+
+
+/* =====================================================
+   02. FUNDAMENTO FÍSICO
+===================================================== */
+
+.hooke-theory-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.hooke-theory-text p:not(.hooke-section-intro) {
+    color: var(--hooke-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.hooke-equation-card {
+    position: relative;
+    padding: 35px;
+
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(101, 217, 232, 0.12),
+            transparent 55%
+        ),
+        var(--hooke-panel);
+
+    border: 1px solid rgba(101, 217, 232, 0.2);
+    border-radius: 12px;
+}
+
+.hooke-card-index {
+    color: var(--hooke-cyan);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hooke-equation {
+    margin: 35px 0;
+
+    color: var(--hooke-text);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+    font-weight: 500;
+    text-align: center;
+    letter-spacing: -0.07em;
+}
+
+.hooke-equation-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+
+    padding-top: 22px;
+    border-top: 1px solid var(--hooke-border);
+}
+
+.hooke-equation-details > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hooke-equation-details strong {
+    color: var(--hooke-cyan);
+    font-size: 20px;
+}
+
+.hooke-equation-details span {
+    color: var(--hooke-muted);
+    font-size: 10px;
+}
+
+.hooke-equation-card > p {
+    margin: 22px 0 0;
+
+    color: var(--hooke-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   03. SISTEMA EXPERIMENTAL
+===================================================== */
+
+.hooke-system-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.hooke-system-card {
+    min-width: 0;
+    overflow: hidden;
+
+    background: var(--hooke-panel);
+    border: 1px solid var(--hooke-border);
+    border-radius: 10px;
+
+    transition: 0.3s ease;
+}
+
+.hooke-system-card:hover {
+    border-color: rgba(101, 217, 232, 0.4);
+    transform: translateY(-5px);
+}
+
+.hooke-system-main {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+}
+
+.hooke-system-image {
+    position: relative;
+    min-height: 250px;
+    overflow: hidden;
+    background: #0b1420;
+}
+
+.hooke-system-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 250px;
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.hooke-system-card:hover .hooke-system-image img {
+    transform: scale(1.035);
+}
+
+.hooke-image-number {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+
+    padding: 7px 11px;
+
+    color: var(--hooke-cyan);
+    background: rgba(7, 17, 28, 0.85);
+    border: 1px solid rgba(101, 217, 232, 0.3);
+
+    font-size: 10px;
+}
+
+.hooke-system-info {
+    padding: 28px;
+}
+
+.hooke-system-info > span {
+    color: var(--hooke-cyan);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hooke-system-info h3 {
+    margin: 12px 0;
+
+    color: var(--hooke-text);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.hooke-system-info p {
+    margin: 0;
+
+    color: var(--hooke-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   04. VISIÓN ARTIFICIAL
+===================================================== */
+
+.hooke-vision-section {
+    position: relative;
+}
+
+.hooke-vision-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.hooke-vision-intro > div:first-child {
+    max-width: 700px;
+}
+
+.hooke-vision-intro p:not(.hooke-section-intro) {
+    color: var(--hooke-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.hooke-tech-stamp {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 160px;
+    padding: 20px;
+
+    background: rgba(101, 217, 232, 0.05);
+    border: 1px solid rgba(101, 217, 232, 0.2);
+    border-radius: 8px;
+}
+
+.hooke-tech-stamp span {
+    color: var(--hooke-muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.hooke-tech-stamp strong {
+    color: var(--hooke-cyan);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 25px;
+}
+
+.hooke-tech-stamp small {
+    color: var(--hooke-muted);
+    font-size: 10px;
+}
+
+
+/* PROCESO */
+
+.hooke-process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 45px;
+}
+
+.hooke-process-card {
+    position: relative;
+    min-height: 230px;
+    padding: 24px 20px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(23, 38, 56, 0.95),
+        rgba(13, 24, 37, 0.95)
+    );
+
+    border: 1px solid var(--hooke-border);
+    border-radius: 9px;
+
+    transition: 0.3s ease;
+}
+
+.hooke-process-card:hover {
+    border-color: rgba(101, 217, 232, 0.4);
+    transform: translateY(-4px);
+}
+
+.hooke-process-number {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+
+    color: rgba(101, 217, 232, 0.5);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 12px;
+}
+
+.hooke-process-icon {
+    display: grid;
+    place-items: center;
+
+    width: 43px;
+    height: 43px;
+    margin-bottom: 25px;
+
+    color: var(--hooke-cyan);
+    background: rgba(101, 217, 232, 0.08);
+    border: 1px solid rgba(101, 217, 232, 0.2);
+    border-radius: 9px;
+
+    font-size: 23px;
+}
+
+.hooke-process-card h3 {
+    margin: 0 0 12px;
+
+    color: var(--hooke-text);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.hooke-process-card p {
+    margin: 0;
+
+    color: var(--hooke-muted);
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+
+/* =====================================================
+   PANEL DE CÓDIGO
+===================================================== */
+
+.hooke-code-panel {
+    overflow: hidden;
+
+    background: #0b111b;
+    border: 1px solid rgba(101, 217, 232, 0.2);
+    border-radius: 10px;
+
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.2);
+}
+
+.hooke-code-header,
+.hooke-code-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 16px 22px;
+
+    background: #111d2b;
+}
+
+.hooke-code-header > div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.hooke-code-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #557083;
+}
+
+.hooke-code-dot:first-child {
+    background: #e78b80;
+}
+
+.hooke-code-dot:nth-child(2) {
+    background: #e9c477;
+}
+
+.hooke-code-dot:nth-child(3) {
+    background: #7fc9a0;
+}
+
+.hooke-code-header strong {
+    margin-left: 10px;
+
+    color: #dce7ef;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.hooke-code-header > span,
+.hooke-code-footer span {
+    color: var(--hooke-cyan);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hooke-code-content {
+    max-height: 480px;
+    overflow: auto;
+    padding: 25px;
+}
+
+.hooke-code-content pre {
+    margin: 0;
+    white-space: pre;
+}
+
+.hooke-code-content code {
+    color: #b8d5e6;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.hooke-code-footer {
+    border-top: 1px solid var(--hooke-border);
+}
+
+.hooke-code-footer span:last-child {
+    color: #879aab;
+}
+
+
+/* DISTANCIA */
+
+.hooke-distance-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+
+    margin-top: 25px;
+    padding: 30px;
+
+    background: rgba(101, 217, 232, 0.045);
+    border: 1px solid rgba(101, 217, 232, 0.17);
+    border-radius: 10px;
+}
+
+.hooke-distance-card h3 {
+    margin: 12px 0;
+
+    color: var(--hooke-text);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.hooke-distance-card p {
+    color: var(--hooke-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.hooke-distance-equation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    color: var(--hooke-cyan);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(17px, 2vw, 25px);
+}
+
+.hooke-radical {
+    padding: 15px;
+    border-bottom: 1px solid var(--hooke-cyan);
+}
+
+.hooke-technical-note {
+    margin: 18px 0 0;
+    padding: 15px 18px;
+
+    color: #c5b9a1;
+    background: rgba(190, 150, 90, 0.06);
+    border-left: 2px solid #c6a36c;
+
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.hooke-technical-note code {
+    color: #e7c995;
+}
+
+
+/* =====================================================
+   05. CONTRIBUCIÓN
+===================================================== */
+
+.hooke-contribution-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.hooke-contribution-card {
+    position: relative;
+    padding: 30px 25px;
+
+    background: var(--hooke-panel);
+    border: 1px solid var(--hooke-border);
+    border-radius: 9px;
+
+    transition: 0.3s ease;
+}
+
+.hooke-contribution-card:hover {
+    border-color: rgba(167, 139, 250, 0.5);
+    transform: translateY(-4px);
+}
+
+.hooke-contribution-card > span {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+
+    color: rgba(167, 139, 250, 0.65);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 12px;
+}
+
+.hooke-contribution-icon {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+    margin-bottom: 25px;
+
+    color: var(--hooke-purple);
+    background: rgba(167, 139, 250, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 10px;
+
+    font-size: 23px;
+}
+
+.hooke-contribution-card h3 {
+    margin: 0 0 12px;
+
+    color: var(--hooke-text);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.hooke-contribution-card p {
+    margin: 0;
+
+    color: var(--hooke-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   06. EVIDENCIAS
+===================================================== */
+
+.hooke-video-card {
+    padding: 22px;
+
+    background: var(--hooke-panel);
+    border: 1px solid var(--hooke-border);
+    border-radius: 10px;
+}
+
+.hooke-video-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 20px;
+}
+
+.hooke-video-heading > div > span,
+.hooke-gallery-heading > span {
+    color: var(--hooke-cyan);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.hooke-video-heading h3 {
+    margin: 9px 0 0;
+
+    color: var(--hooke-text);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.hooke-video-index {
+    color: var(--hooke-muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.hooke-video-card video {
+    width: 100%;
+    max-height: 650px;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+
+    background: #050a10;
+    border-radius: 6px;
+}
+
+.hooke-video-card > p {
+    margin: 18px 0 0;
+
+    color: var(--hooke-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.hooke-gallery-heading {
+    margin: 55px 0 20px;
+}
+
+.hooke-gallery-heading p {
+    color: var(--hooke-muted);
+    font-size: 13px;
+}
+
+.hooke-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.hooke-gallery figure {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+
+    background: var(--hooke-panel);
+    border: 1px solid var(--hooke-border);
+    border-radius: 8px;
+}
+
+.hooke-gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.hooke-gallery figure:hover img {
+    transform: scale(1.045);
+}
+
+.hooke-gallery figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 16px;
+
+    color: var(--hooke-text);
+    font-size: 12px;
+}
+
+.hooke-gallery figcaption span {
+    color: var(--hooke-cyan);
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   07. CIERRE
+===================================================== */
+
+.hooke-closing {
+    position: relative;
+    overflow: hidden;
+
+    width: min(1200px, calc(100% - 60px));
+    margin: 20px auto 80px;
+    padding: 80px 50px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 110%,
+            rgba(101, 217, 232, 0.15),
+            transparent 65%
+        ),
+        linear-gradient(
+            135deg,
+            #14263a,
+            #101a29
+        );
+
+    border: 1px solid rgba(101, 217, 232, 0.2);
+    border-radius: 12px;
+}
+
+.hooke-closing > span {
+    color: var(--hooke-cyan);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hooke-closing h2 {
+    margin: 25px 0;
+
+    color: var(--hooke-text);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(2rem, 4vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.05em;
+}
+
+.hooke-closing p {
+    max-width: 600px;
+    margin: 0 auto 30px;
+
+    color: var(--hooke-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.hooke-closing a {
+    display: inline-block;
+    padding: 14px 20px;
+
+    color: var(--hooke-cyan);
+    border: 1px solid rgba(101, 217, 232, 0.4);
+    border-radius: 5px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    transition: 0.3s ease;
+}
+
+.hooke-closing a:hover {
+    color: #07131d;
+    background: var(--hooke-cyan);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .hooke-hero {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding-top: 130px;
+    }
+
+    .hooke-hero-content {
+        max-width: 750px;
+    }
+
+    .hooke-hero-visual {
+        max-width: 800px;
+    }
+
+    .hooke-process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hooke-theory-grid {
+        gap: 35px;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .hooke-hero,
+    .hooke-section,
+    .hooke-project-data,
+    .hooke-closing {
+        width: calc(100% - 36px);
+    }
+
+    .hooke-hero {
+        padding-top: 115px;
+        padding-bottom: 60px;
+    }
+
+    .hooke-project-data {
+        grid-template-columns: repeat(2, 1fr);
+        margin-bottom: 65px;
+    }
+
+    .hooke-project-data > div {
+        padding: 20px 12px;
+        border-bottom: 1px solid var(--hooke-border);
+    }
+
+    .hooke-project-data > div:first-child {
+        padding-left: 12px;
+    }
+
+    .hooke-project-data > div:nth-child(2) {
+        border-right: none;
+    }
+
+    .hooke-project-data > div:nth-child(3),
+    .hooke-project-data > div:nth-child(4) {
+        border-bottom: none;
+    }
+
+    .hooke-theory-grid,
+    .hooke-system-main,
+    .hooke-distance-card {
+        grid-template-columns: 1fr;
+    }
+
+    .hooke-system-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hooke-system-main {
+        grid-column: auto;
+    }
+
+    .hooke-vision-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hooke-process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hooke-contribution-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hooke-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hooke-gallery img {
+        height: 180px;
+    }
+
+    .hooke-closing {
+        padding: 60px 22px;
+    }
+
+}
+
+
+@media (max-width: 450px) {
+
+    .hooke-hero h1 {
+        font-size: 2.7rem;
+    }
+
+    .hooke-eyebrow {
+        font-size: 8px;
+        letter-spacing: 1.2px;
+    }
+
+    .hooke-process-grid,
+    .hooke-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .hooke-video-card {
+        padding: 12px;
+    }
+
+    .hooke-video-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hooke-code-header,
+    .hooke-code-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hooke-code-content {
+        padding: 16px;
+    }
+
+    .hooke-code-content code {
+        font-size: 10px;
+    }
+
+    .hooke-equation-card {
+        padding: 25px 20px;
+    }
+
+}

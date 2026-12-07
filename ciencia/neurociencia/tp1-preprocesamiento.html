@@ -1,0 +1,991 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TP1 | Preprocesamiento de imágenes fMRI</title>
+
+    <meta name="description" content="Trabajo práctico de preprocesamiento de imágenes de resonancia magnética funcional: extracción cerebral, BET, registro MNI y análisis funcional con FSL.">
+
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/neuro-tp1.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="ntp1-page">
+
+    <!-- NAVEGACIÓN -->
+    <header class="ntp1-header">
+        <a href="../neurociencia.html" class="ntp1-brand">
+            <span class="ntp1-brand-mark">N</span>
+            <span>NEUROCIENCIA COMPUTACIONAL</span>
+        </a>
+
+        <nav class="ntp1-nav">
+            <a href="#introduccion">Introducción</a>
+            <a href="#bet">BET</a>
+            <a href="#funcional">fMRI funcional</a>
+            <a href="#conclusiones">Conclusiones</a>
+        </nav>
+
+        <a href="../neurociencia.html" class="ntp1-back">
+            Volver al proyecto ↗
+        </a>
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+        <section class="ntp1-hero">
+
+            <div class="ntp1-hero-content">
+
+                <span class="ntp1-eyebrow">
+                    NEUROCIENCIA COMPUTACIONAL · UNSAM · 2022
+                </span>
+
+                <h1>
+                    Preprocesamiento de
+                    <span>imágenes fMRI</span>
+                </h1>
+
+                <p class="ntp1-hero-description">
+                    Exploración del procesamiento de imágenes de resonancia
+                    magnética cerebral mediante herramientas computacionales.
+                    El trabajo aborda la extracción de tejido cerebral,
+                    el registro anatómico y el preprocesamiento de imágenes
+                    funcionales.
+                </p>
+
+                <div class="ntp1-hero-tags">
+                    <span>FSL</span>
+                    <span>BET</span>
+                    <span>FLIRT</span>
+                    <span>MCFLIRT</span>
+                    <span>FEAT</span>
+                </div>
+
+                <a href="#introduccion" class="ntp1-primary-button">
+                    Explorar el trabajo ↓
+                </a>
+
+            </div>
+
+            <div class="ntp1-hero-visual">
+                <div class="ntp1-visual-frame">
+                    <img
+                        src="../../img/neurociencia/tp1/fig-01.png"
+                        alt="Imagen estructural original utilizada en el trabajo práctico"
+                        class="ntp1-hero-image ntp1-zoomable"
+                    >
+                    <span class="ntp1-image-label">
+                        FIG. 01 / IMAGEN ESTRUCTURAL ORIGINAL
+                    </span>
+                </div>
+            </div>
+
+            <div class="ntp1-hero-decoration"></div>
+
+        </section>
+
+
+        <!-- FICHA DEL PROYECTO -->
+        <section class="ntp1-overview">
+
+            <div class="ntp1-overview-item">
+                <span class="ntp1-overview-number">01</span>
+                <div>
+                    <small>Trabajo</small>
+                    <strong>TP1</strong>
+                </div>
+            </div>
+
+            <div class="ntp1-overview-item">
+                <span class="ntp1-overview-number">02</span>
+                <div>
+                    <small>Institución</small>
+                    <strong>UNSAM · Argentina</strong>
+                </div>
+            </div>
+
+            <div class="ntp1-overview-item">
+                <span class="ntp1-overview-number">03</span>
+                <div>
+                    <small>Herramientas</small>
+                    <strong>FSL / FEAT</strong>
+                </div>
+            </div>
+
+            <div class="ntp1-overview-item">
+                <span class="ntp1-overview-number">04</span>
+                <div>
+                    <small>Evidencias</small>
+                    <strong>18 figuras</strong>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCCIÓN -->
+        <section class="ntp1-section ntp1-intro" id="introduccion">
+
+            <div class="ntp1-section-heading">
+                <span class="ntp1-section-index">01 / CONTEXTO</span>
+                <h2>Del dato anatómico a la señal funcional</h2>
+            </div>
+
+            <div class="ntp1-intro-grid">
+
+                <div class="ntp1-intro-text">
+                    <p>
+                        La resonancia magnética permite obtener imágenes
+                        del cerebro a partir de las propiedades de los
+                        tejidos. En las imágenes funcionales, los cambios
+                        asociados a la oxigenación sanguínea permiten
+                        estudiar variaciones de señal relacionadas con
+                        la actividad cerebral.
+                    </p>
+
+                    <p>
+                        Sin embargo, las imágenes pueden contener tejidos
+                        que no son relevantes para el análisis, ruido y
+                        variaciones producidas por el movimiento del
+                        paciente. Por ello, el preprocesamiento constituye
+                        una etapa importante antes de realizar análisis
+                        posteriores.
+                    </p>
+                </div>
+
+                <div class="ntp1-objective-card">
+                    <span class="ntp1-card-kicker">OBJETIVO DEL TRABAJO</span>
+
+                    <h3>
+                        Evaluar y comparar diferentes etapas de
+                        preprocesamiento.
+                    </h3>
+
+                    <ul>
+                        <li>Examinar parámetros de extracción cerebral.</li>
+                        <li>Comparar imágenes estructurales.</li>
+                        <li>Realizar registro al espacio MNI.</li>
+                        <li>Procesar una serie temporal funcional.</li>
+                        <li>Analizar las estimaciones de movimiento.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PARTE A: BET -->
+        <section class="ntp1-section ntp1-bet-section" id="bet">
+
+            <div class="ntp1-section-heading">
+                <span class="ntp1-section-index">02 / PARTE A</span>
+                <h2>Extracción cerebral con BET</h2>
+
+                <p>
+                    Comparación de diferentes valores del parámetro de
+                    extracción para identificar una configuración que
+                    permita retirar tejidos no deseados sin eliminar
+                    regiones cerebrales relevantes.
+                </p>
+            </div>
+
+
+            <div class="ntp1-method-banner">
+
+                <div class="ntp1-method-icon">01</div>
+
+                <div>
+                    <span class="ntp1-card-kicker">HERRAMIENTA UTILIZADA</span>
+                    <h3>Brain Extraction Tool (BET)</h3>
+                    <p>
+                        Herramienta de FSL utilizada para la extracción
+                        cerebral. Se seleccionó la opción
+                        <strong>Robust brain centre estimation</strong>.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="ntp1-subheading">
+                <span>02.1</span>
+                <div>
+                    <h3>Comparación de parámetros</h3>
+                    <p>
+                        Se evaluaron cinco valores de extracción:
+                        0, 0.2, 0.5, 0.7 y 1.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="ntp1-figure-grid ntp1-bet-grid">
+
+                <figure class="ntp1-figure">
+                    <div class="ntp1-figure-image">
+                        <img src="../../img/neurociencia/tp1/fig-02.png"
+                             alt="Figura 2. Extracción cerebral con parámetro 0"
+                             class="ntp1-zoomable">
+                    </div>
+                    <figcaption>
+                        <span>FIGURA 02</span>
+                        <strong>Parámetro 0</strong>
+                        <p>
+                            No se observa una diferencia notoria respecto
+                            a la imagen original.
+                        </p>
+                    </figcaption>
+                </figure>
+
+
+                <figure class="ntp1-figure">
+                    <div class="ntp1-figure-image">
+                        <img src="../../img/neurociencia/tp1/fig-03.png"
+                             alt="Figura 3. Extracción cerebral con parámetro 0.2"
+                             class="ntp1-zoomable">
+                    </div>
+                    <figcaption>
+                        <span>FIGURA 03</span>
+                        <strong>Parámetro 0.2</strong>
+                        <p>
+                            Retira cráneo, ojos y nariz, pero conserva
+                            parte de los tejidos de la garganta.
+                        </p>
+                    </figcaption>
+                </figure>
+
+
+                <figure class="ntp1-figure ntp1-figure-highlight">
+                    <div class="ntp1-figure-image">
+                        <img src="../../img/neurociencia/tp1/fig-04.png"
+                             alt="Figura 4. Extracción cerebral con parámetro 0.5"
+                             class="ntp1-zoomable">
+                    </div>
+                    <figcaption>
+                        <span>FIGURA 04</span>
+                        <strong>Parámetro 0.5</strong>
+                        <p>
+                            Resultado seleccionado como el más adecuado
+                            en el análisis del trabajo.
+                        </p>
+                    </figcaption>
+                </figure>
+
+
+                <figure class="ntp1-figure">
+                    <div class="ntp1-figure-image">
+                        <img src="../../img/neurociencia/tp1/fig-05.png"
+                             alt="Figura 5. Extracción cerebral con parámetro 0.7"
+                             class="ntp1-zoomable">
+                    </div>
+                    <figcaption>
+                        <span>FIGURA 05</span>
+                        <strong>Parámetro 0.7</strong>
+                        <p>
+                            La extracción comienza a eliminar una parte
+                            posterior del cerebro.
+                        </p>
+                    </figcaption>
+                </figure>
+
+
+                <figure class="ntp1-figure">
+                    <div class="ntp1-figure-image">
+                        <img src="../../img/neurociencia/tp1/fig-06.png"
+                             alt="Figura 6. Extracción cerebral con parámetro 1"
+                             class="ntp1-zoomable">
+                    </div>
+                    <figcaption>
+                        <span>FIGURA 06</span>
+                        <strong>Parámetro 1</strong>
+                        <p>
+                            La extracción es excesiva y conserva
+                            solamente una parte central del cerebro.
+                        </p>
+                    </figcaption>
+                </figure>
+
+            </div>
+
+
+            <div class="ntp1-analysis-note">
+                <span class="ntp1-note-symbol">↗</span>
+                <div>
+                    <strong>Resultado de la comparación</strong>
+                    <p>
+                        El parámetro 0.5 presentó el equilibrio más
+                        adecuado entre eliminación de tejidos externos
+                        y conservación del tejido cerebral de interés.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- COMPARACIÓN 0.5 Y 0.7 -->
+            <div class="ntp1-subheading ntp1-subheading-spaced">
+                <span>02.2</span>
+                <div>
+                    <h3>Comparación anatómica entre 0.5 y 0.7</h3>
+                    <p>
+                        Se analizaron las diferencias entre ambas
+                        extracciones para observar las regiones
+                        afectadas por el aumento del parámetro.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="ntp1-figure-grid ntp1-comparison-grid">
+
+                <figure class="ntp1-figure ntp1-wide-figure">
+                    <div class="ntp1-figure-image">
+                        <img src="../../img/neurociencia/tp1/fig-07.png"
+                             alt="Figura 7. Comparación de imágenes estructurales con parámetros 0.5 y 0.7"
+                             class="ntp1-zoomable">
+                    </div>
+                    <figcaption>
+                        <span>FIGURA 07</span>
+                        <strong>Comparación de extracciones</strong>
+                        <p>
+                            Imagen estructural con parámetro 0.5 e imagen
+                            estructural con parámetro 0.7.
+                        </p>
+                    </figcaption>
+                </figure>
+
+
+                <figure class="ntp1-figure ntp1-wide-figure">
+                    <div class="ntp1-figure-image">
+                        <img src="../../img/neurociencia/tp1/fig-08.png"
+                             alt="Figura 8. Superposición de imágenes estructurales con parámetros 0.5 y 0.7"
+                             class="ntp1-zoomable">
+                    </div>
+                    <figcaption>
+                        <span>FIGURA 08</span>
+                        <strong>Superposición anatómica</strong>
+                        <p>
+                            Overlay de la imagen con parámetro 0.7
+                            sobre la imagen con parámetro 0.5.
+                        </p>
+                    </figcaption>
+                </figure>
+
+            </div>
+
+
+            <!-- REGISTRO MNI -->
+            <div class="ntp1-subheading ntp1-subheading-spaced">
+                <span>02.3</span>
+                <div>
+                    <h3>Registro al espacio estándar MNI</h3>
+                    <p>
+                        Las imágenes se llevaron al espacio MNI mediante
+                        FLIRT para facilitar la identificación anatómica.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="ntp1-figure-grid ntp1-mni-grid">
+
+                <figure class="ntp1-figure ntp1-wide-figure">
+                    <div class="ntp1-figure-image">
+                        <img src="../../img/neurociencia/tp1/fig-09.png"
+                             alt="Figura 9. Overlay de imágenes estructurales en espacio MNI"
+                             class="ntp1-zoomable">
+                    </div>
+                    <figcaption>
+                        <span>FIGURA 09</span>
+                        <strong>Comparación en espacio MNI</strong>
+                        <p>
+                            Superposición de las imágenes estructurales
+                            con parámetros 0.5 y 0.7 después del registro.
+                        </p>
+                    </figcaption>
+                </figure>
+
+
+                <figure class="ntp1-figure ntp1-wide-figure">
+                    <div class="ntp1-figure-image">
+                        <img src="../../img/neurociencia/tp1/fig-10.png"
+                             alt="Figura 10. Identificación anatómica de la región occipital"
+                             class="ntp1-zoomable">
+                    </div>
+                    <figcaption>
+                        <span>FIGURA 10</span>
+                        <strong>Identificación anatómica</strong>
+                        <p>
+                            Región occipital resaltada mediante la
+                            identificación anatómica con AtlasPanel.
+                        </p>
+                    </figcaption>
+                </figure>
+
+            </div>
+
+
+            <div class="ntp1-technical-note">
+                <strong>Herramientas de esta etapa</strong>
+                <div class="ntp1-tool-list">
+                    <span>BET</span>
+                    <span>FLIRT</span>
+                    <span>AtlasPanel</span>
+                    <span>FSL</span>
+                    <span>Espacio MNI</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- PARTE B: FUNCIONAL -->
+        <section class="ntp1-section ntp1-functional-section" id="funcional">
+
+            <div class="ntp1-section-heading">
+                <span class="ntp1-section-index">03 / PARTE B</span>
+                <h2>Preprocesamiento funcional</h2>
+
+                <p>
+                    Procesamiento de una serie de resonancia magnética
+                    funcional para examinar los efectos de la corrección
+                    de movimiento, el ajuste temporal de cortes y el
+                    suavizado espacial.
+                </p>
+            </div>
+
+
+            <!-- PARÁMETROS -->
+            <div class="ntp1-functional-data">
+
+                <div class="ntp1-data-card">
+                    <span>106</span>
+                    <small>Volúmenes</small>
+                </div>
+
+                <div class="ntp1-data-card">
+                    <span>4.2 s</span>
+                    <small>Tiempo de repetición (TR)</small>
+                </div>
+
+                <div class="ntp1-data-card">
+                    <span>4 mm</span>
+                    <small>Suavizado FWHM</small>
+                </div>
+
+                <div class="ntp1-data-card">
+                    <span>FEAT</span>
+                    <small>Herramienta de FSL</small>
+                </div>
+
+            </div>
+
+
+            <!-- PIPELINE -->
+            <div class="ntp1-pipeline">
+
+                <div class="ntp1-pipeline-step">
+                    <span>01</span>
+                    <strong>Imagen original</strong>
+                    <small>Datos funcionales sin procesar</small>
+                </div>
+
+                <div class="ntp1-pipeline-arrow">→</div>
+
+                <div class="ntp1-pipeline-step">
+                    <span>02</span>
+                    <strong>MCFLIRT</strong>
+                    <small>Corrección de movimiento</small>
+                </div>
+
+                <div class="ntp1-pipeline-arrow">→</div>
+
+                <div class="ntp1-pipeline-step">
+                    <span>03</span>
+                    <strong>Slice timing</strong>
+                    <small>Orden intercalado</small>
+                </div>
+
+                <div class="ntp1-pipeline-arrow">→</div>
+
+                <div class="ntp1-pipeline-step">
+                    <span>04</span>
+                    <strong>Suavizado</strong>
+                    <small>FWHM de 4 mm</small>
+                </div>
+
+            </div>
+
+
+            <!-- IMAGEN ORIGINAL Y PROCESADA -->
+            <div class="ntp1-subheading">
+                <span>03.1</span>
+                <div>
+                    <h3>Comparación de imágenes funcionales</h3>
+                    <p>
+                        Comparación visual de la imagen original y la
+                        imagen procesada mediante FEAT de FSL.
+                    </p>
+                </div>
+            </div>
+
+
+           
+<figure class="ntp1-figure ntp1-functional-main-figure">
+
+    <div class="ntp1-image-pair">
+
+        <div class="ntp1-image-pair-item">
+            <img
+                src="../../img/neurociencia/tp1/fig-11-1.png"
+                alt="Figura 11.1. Imagen funcional antes del filtrado"
+                class="ntp1-zoomable"
+            >
+            <span>11.1 · ANTES DEL FILTRADO</span>
+        </div>
+
+        <div class="ntp1-image-pair-item">
+            <img
+                src="../../img/neurociencia/tp1/fig-11-2.png"
+                alt="Figura 11.2. Imagen funcional después del filtrado"
+                class="ntp1-zoomable"
+            >
+            <span>11.2 · DESPUÉS DEL FILTRADO</span>
+        </div>
+
+    </div>
+
+    <figcaption>
+        <span>FIGURA 11</span>
+        <strong>Comparación de imágenes funcionales</strong>
+        <p>
+            Comparación de la imagen funcional antes y después
+            del filtrado, para observar las diferencias
+            producidas por el procesamiento.
+        </p>
+    </figcaption>
+
+</figure>
+
+
+
+            <!-- VOXEL LATERAL -->
+            <div class="ntp1-subheading ntp1-subheading-spaced">
+                <span>03.2</span>
+                <div>
+                    <h3>Análisis de un vóxel lateral</h3>
+                    <p>
+                        Se seleccionó la misma ubicación espacial
+                        [44, 18, 19] en la imagen original y en la
+                        procesada para comparar sus intensidades
+                        a lo largo del tiempo.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="ntp1-voxel-label">
+                <span class="ntp1-voxel-dot"></span>
+                VÓXEL LATERAL
+                <code>[44, 18, 19]</code>
+            </div>
+
+
+
+
+        <figure class="ntp1-figure">
+
+             <div class="ntp1-image-pair">
+
+                <div class="ntp1-image-pair-item">
+                    <img
+                        src="../../img/neurociencia/tp1/fig-12-1.png"
+                        alt="Figura 12.1. Selección del vóxel lateral antes del filtrado"
+                        class="ntp1-zoomable"
+                    >
+                    <span>12.1 · ANTES DEL FILTRADO</span>
+                </div>
+
+                <div class="ntp1-image-pair-item">
+                    <img
+                        src="../../img/neurociencia/tp1/fig-12-2.png"
+                        alt="Figura 12.2. Selección del vóxel lateral después del filtrado"
+                        class="ntp1-zoomable"
+                    >
+                    <span>12.2 · DESPUÉS DEL FILTRADO</span>
+                </div>
+
+            </div>
+
+                <figcaption>
+                    <span>FIGURA 12</span>
+                    <strong>Ubicación del vóxel lateral</strong>
+                    <p>
+                        Selección del vóxel [44, 18, 19] en las imágenes
+                        funcionales antes y después del filtrado.
+                    </p>
+                </figcaption>
+
+        </figure>
+
+
+                <figure class="ntp1-figure">
+                    <div class="ntp1-figure-image">
+                        <img src="../../img/neurociencia/tp1/fig-13.png"
+                             alt="Figura 13. Series temporales del vóxel lateral"
+                             class="ntp1-zoomable">
+                    </div>
+                    <figcaption>
+                        <span>FIGURA 13</span>
+                        <strong>Series temporales</strong>
+                        <p>
+                            Comparación de la intensidad del vóxel
+                            lateral a lo largo de los volúmenes.
+                        </p>
+                    </figcaption>
+                </figure>
+
+           
+
+
+            <!-- VOXEL FRONTAL -->
+            <div class="ntp1-subheading ntp1-subheading-spaced">
+                <span>03.3</span>
+                <div>
+                    <h3>Análisis de un vóxel frontal</h3>
+                    <p>
+                        Se repitió la comparación para una ubicación
+                        frontal del hemisferio derecho:
+                        [26, 54, 24].
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="ntp1-voxel-label ntp1-voxel-frontal">
+                <span class="ntp1-voxel-dot"></span>
+                VÓXEL FRONTAL
+                <code>[26, 54, 24]</code>
+            </div>
+
+
+            <figure class="ntp1-figure">
+
+                <div class="ntp1-image-pair">
+
+                    <div class="ntp1-image-pair-item">
+                        <img
+                            src="../../img/neurociencia/tp1/fig-14-1.png"
+                            alt="Figura 14.1. Selección del vóxel frontal antes del filtrado"
+                            class="ntp1-zoomable"
+                        >
+                        <span>14.1 · ANTES DEL FILTRADO</span>
+                    </div>
+
+                    <div class="ntp1-image-pair-item">
+                        <img
+                            src="../../img/neurociencia/tp1/fig-14-2.png"
+                            alt="Figura 14.2. Selección del vóxel frontal después del filtrado"
+                            class="ntp1-zoomable"
+                        >
+                        <span>14.2 · DESPUÉS DEL FILTRADO</span>
+                    </div>
+
+                </div>
+
+                <figcaption>
+                    <span>FIGURA 14</span>
+                    <strong>Ubicación del vóxel frontal</strong>
+                    <p>
+                        Selección del vóxel [26, 54, 24] en las imágenes
+                        funcionales antes y después del filtrado.
+                    </p>
+                </figcaption>
+
+            </figure>
+
+        <figure class="ntp1-figure">
+            <div class="ntp1-figure-image">
+                <img
+                    src="../../img/neurociencia/tp1/fig-15.png"
+                    alt="Serie temporal de la señal del vóxel frontal"
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                <span class="ntp1-figure-number">FIGURA 15</span>
+                <p>
+                    Serie temporal correspondiente al vóxel frontal
+                    ubicado en las coordenadas [26, 54, 24].
+                </p>
+            </figcaption>
+        </figure>
+
+            <div class="ntp1-analysis-note">
+                <span class="ntp1-note-symbol">i</span>
+                <div>
+                    <strong>¿Qué representa una serie temporal?</strong>
+                    <p>
+                        Representa los cambios de intensidad registrados
+                        en una misma ubicación espacial a lo largo de
+                        los volúmenes adquiridos. Su comparación permite
+                        examinar diferencias entre los datos originales
+                        y los procesados.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- MOVIMIENTO -->
+            <div class="ntp1-subheading ntp1-subheading-spaced">
+                <span>03.4</span>
+                <div>
+                    <h3>Estimación del movimiento</h3>
+                    <p>
+                        A partir del reporte de FEAT se examinaron las
+                        estimaciones de rotación, traslación y
+                        desplazamiento durante la adquisición.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="ntp1-figure-grid ntp1-motion-grid">
+
+                <figure class="ntp1-figure">
+                    <div class="ntp1-figure-image">
+                        <img src="../../img/neurociencia/tp1/fig-16.png"
+                             alt="Figura 16. Gráfica de estimación de rotaciones"
+                             class="ntp1-zoomable">
+                    </div>
+                    <figcaption>
+                        <span>FIGURA 16</span>
+                        <strong>Estimación de rotaciones</strong>
+                        <p>
+                            Variaciones angulares estimadas durante
+                            la serie temporal.
+                        </p>
+                    </figcaption>
+                </figure>
+
+
+                <figure class="ntp1-figure">
+                    <div class="ntp1-figure-image">
+                        <img src="../../img/neurociencia/tp1/fig-17.png"
+                             alt="Figura 17. Gráfica de estimación de traslaciones"
+                             class="ntp1-zoomable">
+                    </div>
+                    <figcaption>
+                        <span>FIGURA 17</span>
+                        <strong>Estimación de traslaciones</strong>
+                        <p>
+                            Desplazamientos estimados sobre los ejes
+                            espaciales.
+                        </p>
+                    </figcaption>
+                </figure>
+
+
+                <figure class="ntp1-figure ntp1-motion-wide">
+                    <div class="ntp1-figure-image">
+                        <img src="../../img/neurociencia/tp1/fig-18.png"
+                             alt="Figura 18. Gráfica de desplazamiento absoluto y relativo"
+                             class="ntp1-zoomable">
+                    </div>
+                    <figcaption>
+                        <span>FIGURA 18</span>
+                        <strong>Desplazamiento absoluto y relativo</strong>
+                        <p>
+                            Estimaciones del desplazamiento del paciente
+                            durante la adquisición de los volúmenes.
+                        </p>
+                    </figcaption>
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONCLUSIONES -->
+        <section class="ntp1-section ntp1-conclusions" id="conclusiones">
+
+            <div class="ntp1-section-heading">
+                <span class="ntp1-section-index">04 / RESULTADOS</span>
+                <h2>Conclusiones del trabajo</h2>
+            </div>
+
+            <div class="ntp1-conclusion-grid">
+
+                <article class="ntp1-conclusion-card">
+                    <span>01</span>
+                    <h3>Extracción cerebral</h3>
+                    <p>
+                        El parámetro BET de 0.5 proporcionó el resultado
+                        más adecuado entre los valores comparados,
+                        conservando mejor el tejido cerebral de interés.
+                    </p>
+                </article>
+
+                <article class="ntp1-conclusion-card">
+                    <span>02</span>
+                    <h3>Identificación anatómica</h3>
+                    <p>
+                        La comparación entre las extracciones 0.5 y 0.7,
+                        junto con el registro MNI, permitió identificar
+                        diferencias en la región occipital.
+                    </p>
+                </article>
+
+                <article class="ntp1-conclusion-card">
+                    <span>03</span>
+                    <h3>Procesamiento funcional</h3>
+                    <p>
+                        El preprocesamiento permitió comparar las
+                        imágenes y las series temporales antes y
+                        después de aplicar las etapas de procesamiento.
+                    </p>
+                </article>
+
+                <article class="ntp1-conclusion-card">
+                    <span>04</span>
+                    <h3>Movimiento</h3>
+                    <p>
+                        Las gráficas de movimiento permitieron examinar
+                        las estimaciones de rotación, traslación y
+                        desplazamiento durante la adquisición.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- DOCUMENTACIÓN -->
+        <section class="ntp1-document-section">
+
+            <div class="ntp1-document-card">
+
+                <div class="ntp1-document-icon">PDF</div>
+
+                <div class="ntp1-document-info">
+                    <span>DOCUMENTACIÓN ACADÉMICA</span>
+                    <h3>Informe original del trabajo práctico</h3>
+                    <p>
+                        Documento completo con metodología, resultados,
+                        análisis y las 18 figuras originales.
+                    </p>
+                </div>
+
+                <a
+                    href="../../documentos/TP1_Angie_Marylin_Alegría (1).pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="ntp1-document-button">
+                    Consultar informe ↗
+                </a>
+
+            </div>
+
+        <div class="ntp1-pdf-viewer">
+            <iframe
+                src="../../documentos/TP1_Angie_Marylin_Alegría (1).pdf"
+                title="Informe de Análisis de Componentes Independientes"
+                loading="lazy">
+            </iframe>
+        </div>
+
+        <div class="ntp1-pdf-actions">
+            <a
+                href="../../documentos/TP1_Angie_Marylin_Alegría (1).pdf"
+                target="_blank"
+                rel="noopener noreferrer">
+                Abrir informe en otra pestaña ↗
+            </a>
+
+            <a
+                href="../../documentos/TP1_Angie_Marylin_Alegría (1).pdf"
+                download>
+                Descargar PDF ↓
+            </a>
+        </div>
+
+        </section>
+
+
+        <!-- NAVEGACIÓN ENTRE TRABAJOS -->
+        <section class="ntp1-next-section">
+
+            <a href="../neurociencia.html" class="ntp1-next-card">
+                <span>← VOLVER</span>
+                <strong>Neurociencia Computacional</strong>
+                <small>Explorar los trabajos prácticos</small>
+            </a>
+
+            <a href="tp2-areas-cerebrales.html" class="ntp1-next-card ntp1-next-card-right">
+                <span>SIGUIENTE TRABAJO →</span>
+                <strong>TP2 · Áreas cerebrales</strong>
+                <small>Continuar con el segundo trabajo práctico</small>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="ntp1-footer">
+        <span>AMA. / PORTAFOLIO ACADÉMICO</span>
+        <span>NEUROCIENCIA COMPUTACIONAL · TP1</span>
+    </footer>
+
+
+    <!-- VISOR DE IMÁGENES -->
+    <div class="ntp1-lightbox" id="ntp1Lightbox" aria-hidden="true">
+
+        <button
+            class="ntp1-lightbox-close"
+            id="ntp1LightboxClose"
+            aria-label="Cerrar imagen">
+            ×
+        </button>
+
+        <button
+            class="ntp1-lightbox-prev"
+            id="ntp1LightboxPrev"
+            aria-label="Imagen anterior">
+            ‹
+        </button>
+
+        <img id="ntp1LightboxImage" src="" alt="Vista ampliada de la figura">
+
+        <button
+            class="ntp1-lightbox-next"
+            id="ntp1LightboxNext"
+            aria-label="Imagen siguiente">
+            ›
+        </button>
+
+        <span class="ntp1-lightbox-counter" id="ntp1LightboxCounter"></span>
+
+    </div>
+
+    
+       
+
+    <script src="../../js/neuro-tp1.js"></script>
+
+</body>
+</html>

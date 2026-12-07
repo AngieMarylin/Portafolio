@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Práctica de Neurociencia Computacional: identificación de áreas cerebrales mediante análisis de imágenes fMRI con FSL.">
+    <title>Identificación de áreas cerebrales | Neurociencia Computacional</title>
+
+    <link rel="stylesheet" href="../../css/neuro-tp2.css">
+</head>
+
+<body class="ntp2-page">
+
+    <header class="ntp2-header">
+        <a href="../neurociencia.html" class="ntp2-back">
+            <span aria-hidden="true">←</span> Neurociencia computacional
+        </a>
+        <span class="ntp2-header-label">PRÁCTICA 02 / FSL</span>
+    </header>
+
+    <main>
+
+        <!-- PORTADA -->
+        <section class="ntp2-hero">
+            <div class="ntp2-hero-content">
+                <span class="ntp2-eyebrow">NEUROCIENCIA COMPUTACIONAL · UNSAM</span>
+
+                <h1>Identificación de <span>áreas cerebrales</span></h1>
+
+                <p class="ntp2-hero-description">
+                    Análisis de actividad cerebral mediante imágenes de resonancia
+                    magnética funcional (fMRI), procesamiento estadístico e
+                    identificación anatómica de regiones activadas.
+                </p>
+
+                <div class="ntp2-tags">
+                    <span>fMRI</span>
+                    <span>FSL</span>
+                    <span>FEAT</span>
+                    <span>FLIRT</span>
+                    <span>Atlas anatómico</span>
+                </div>
+            </div>
+
+            <div class="ntp2-hero-index">
+                <span>02</span>
+                <small>PRÁCTICA</small>
+            </div>
+        </section>
+
+
+        <!-- OBJETIVO -->
+        <section class="ntp2-section ntp2-intro">
+            <div class="ntp2-section-heading">
+                <span class="ntp2-section-number">01</span>
+                <div>
+                    <span class="ntp2-kicker">PLANTEAMIENTO</span>
+                    <h2>¿Qué se buscaba estudiar?</h2>
+                </div>
+            </div>
+
+            <div class="ntp2-intro-grid">
+                <div class="ntp2-text">
+                    <p>
+                        El objetivo fue analizar las respuestas cerebrales asociadas
+                        a dos condiciones experimentales, identificadas como
+                        <strong>GENR</strong> y <strong>SHAD</strong>, y estudiar
+                        las diferencias entre ambas mediante contrastes estadísticos.
+                    </p>
+
+                    <p>
+                        A partir del procesamiento de imágenes fMRI se identificaron
+                        conglomerados de activación y se exploraron sus coordenadas
+                        anatómicas utilizando herramientas de FSL.
+                    </p>
+                </div>
+
+                <aside class="ntp2-question">
+                    <span>Pregunta de análisis</span>
+                    <p>
+                        ¿Qué regiones cerebrales presentan actividad en cada
+                        condición y cuáles muestran diferencias entre ellas?
+                    </p>
+                </aside>
+            </div>
+        </section>
+
+
+        <!-- METODOLOGÍA -->
+        <section class="ntp2-section">
+            <div class="ntp2-section-heading">
+                <span class="ntp2-section-number">02</span>
+                <div>
+                    <span class="ntp2-kicker">PROCESAMIENTO</span>
+                    <h2>Metodología</h2>
+                </div>
+            </div>
+
+            <p class="ntp2-section-lead">
+                El análisis se realizó mediante herramientas de FSL, desde el
+                preprocesamiento de las imágenes hasta la identificación de
+                regiones cerebrales.
+            </p>
+
+            <div class="ntp2-method-grid">
+
+                <article class="ntp2-method-card">
+                    <span class="ntp2-method-index">01</span>
+                    <h3>Preprocesamiento</h3>
+                    <p>
+                        Corrección de movimiento con MCFLIRT, corrección de
+                        adquisición temporal de cortes (slice timing) y
+                        suavizado espacial con un FWHM de 4 mm.
+                    </p>
+                </article>
+
+                <article class="ntp2-method-card">
+                    <span class="ntp2-method-index">02</span>
+                    <h3>Modelo experimental</h3>
+                    <p>
+                        Configuración de dos eventos, GENR y SHAD, mediante
+                        la opción Custom (3 column format) y convolución
+                        con la función de respuesta hemodinámica Double Gamma HRF.
+                    </p>
+                </article>
+
+                <article class="ntp2-method-card">
+                    <span class="ntp2-method-index">03</span>
+                    <h3>Contrastes</h3>
+                    <p>
+                        Comparación de cada condición y análisis de las
+                        diferencias entre GENR y SHAD mediante contrastes
+                        estadísticos.
+                    </p>
+                </article>
+
+                <article class="ntp2-method-card">
+                    <span class="ntp2-method-index">04</span>
+                    <h3>Identificación anatómica</h3>
+                    <p>
+                        Transformación al espacio estándar MNI mediante FLIRT
+                        y consulta de AtlasPanel de FSL para explorar la
+                        correspondencia anatómica de los conglomerados.
+                    </p>
+                </article>
+
+            </div>
+
+            <div class="ntp2-contrast-panel">
+                <span class="ntp2-kicker">CONTRASTES UTILIZADOS</span>
+
+                <div class="ntp2-contrast-grid">
+                    <div>
+                        <strong>GENR</strong>
+                        <code>d = 1 · s = 0</code>
+                    </div>
+                    <div>
+                        <strong>SHAD</strong>
+                        <code>d = 0 · s = 1</code>
+                    </div>
+                    <div>
+                        <strong>GENR &gt; SHAD</strong>
+                        <code>d = 1 · s = -1</code>
+                    </div>
+                    <div>
+                        <strong>SHAD &gt; GENR</strong>
+                        <code>d = -1 · s = 1</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- RESULTADOS GENR -->
+        <section class="ntp2-section ntp2-results">
+            <div class="ntp2-section-heading">
+                <span class="ntp2-section-number">03</span>
+                <div>
+                    <span class="ntp2-kicker">RESULTADOS · CONDICIÓN 1</span>
+                    <h2>Actividad cerebral: GENR</h2>
+                </div>
+            </div>
+
+            <p class="ntp2-section-lead">
+                Se identificaron conglomerados de actividad asociados a la
+                condición GENR. Las visualizaciones muestran su distribución
+                espacial y permiten examinar regiones de interés.
+            </p>
+
+            <figure class="ntp2-figure">
+                <div class="ntp2-figure-heading">
+                    <span>FIGURA 01</span>
+                    <h3>Conglomerados de activación — GENR</h3>
+                </div>
+
+                <a href="../../img/neurociencia/tp2/renderd_thresh_zstats1_specific.png"
+                   target="_blank" rel="noopener">
+                    <img
+                        src="../../img/neurociencia/tp2/renderd_thresh_zstats1_specific.png"
+                        alt="Mapa de conglomerados de activación para la condición GENR"
+                        loading="lazy">
+                </a>
+
+                <figcaption>
+                    Mapa de conglomerados obtenidos para la condición GENR.
+                </figcaption>
+            </figure>
+
+
+            <div class="ntp2-subheading">
+                <span>IDENTIFICACIÓN ANATÓMICA</span>
+                <h3>Exploración de conglomerados seleccionados</h3>
+                <p>
+                    Se examinaron conglomerados específicos mediante sus
+                    coordenadas y la consulta del atlas anatómico.
+                </p>
+            </div>
+
+            <figure class="ntp2-figure">
+                <div class="ntp2-figure-heading">
+                    <span>FIGURA 02</span>
+                    <h3>Identificación del conglomerado 19</h3>
+                </div>
+
+                <div class="ntp2-vertical-images">
+                    <a href="../../img/neurociencia/tp2/C19_41_17_13.png"
+                       target="_blank" rel="noopener">
+                        <img src="../../img/neurociencia/tp2/C19_41_17_13.png"
+                             alt="Visualización del conglomerado 19"
+                             loading="lazy">
+                    </a>
+
+                    <a href="../../img/neurociencia/tp2/C19_41_17_13_Arealuz.png"
+                       target="_blank" rel="noopener">
+                        <img src="../../img/neurociencia/tp2/C19_41_17_13_Arealuz.png"
+                             alt="Identificación anatómica del conglomerado 19"
+                             loading="lazy">
+                    </a>
+                </div>
+
+                <figcaption>
+                    Exploración del conglomerado 19, localizado en la región
+                    de la corteza fusiforme occipitotemporal.
+                </figcaption>
+            </figure>
+
+
+            <figure class="ntp2-figure">
+                <div class="ntp2-figure-heading">
+                    <span>FIGURA 03</span>
+                    <h3>Identificación del conglomerado 18</h3>
+                </div>
+
+                <div class="ntp2-vertical-images">
+                    <a href="../../img/neurociencia/tp2/C18_31_9_16.png"
+                       target="_blank" rel="noopener">
+                        <img src="../../img/neurociencia/tp2/C18_31_9_16.png"
+                             alt="Visualización del conglomerado 18"
+                             loading="lazy">
+                    </a>
+
+                    <a href="../../img/neurociencia/tp2/C18_31_9_16_Arealuz.png"
+                       target="_blank" rel="noopener">
+                        <img src="../../img/neurociencia/tp2/C18_31_9_16_Arealuz.png"
+                             alt="Identificación anatómica del conglomerado 18"
+                             loading="lazy">
+                    </a>
+                </div>
+
+                <figcaption>
+                    Exploración del conglomerado 18, asociado al giro lingual.
+                </figcaption>
+            </figure>
+
+
+            <figure class="ntp2-figure">
+                <div class="ntp2-figure-heading">
+                    <span>FIGURA 04</span>
+                    <h3>Identificación del conglomerado 17</h3>
+                </div>
+
+                <div class="ntp2-vertical-images">
+                    <a href="../../img/neurociencia/tp2/C17_42_41_25.png"
+                       target="_blank" rel="noopener">
+                        <img src="../../img/neurociencia/tp2/C17_42_41_25.png"
+                             alt="Visualización del conglomerado 17"
+                             loading="lazy">
+                    </a>
+
+                    <a href="../../img/neurociencia/tp2/C17_42_41_25_frontalgyrus.png"
+                       target="_blank" rel="noopener">
+                        <img src="../../img/neurociencia/tp2/C17_42_41_25_frontalgyrus.png"
+                             alt="Identificación del giro frontal asociado al conglomerado 17"
+                             loading="lazy">
+                    </a>
+
+                    <a href="../../img/neurociencia/tp2/C17_42_41_25_frontalpole.png"
+                       target="_blank" rel="noopener">
+                        <img src="../../img/neurociencia/tp2/C17_42_41_25_frontalpole.png"
+                             alt="Identificación del polo frontal asociado al conglomerado 17"
+                             loading="lazy">
+                    </a>
+                </div>
+
+                <figcaption>
+                    Exploración anatómica del conglomerado 17 y de las
+                    regiones frontales identificadas.
+                </figcaption>
+            </figure>
+
+            <div class="ntp2-finding">
+                <span>HALLAZGO DESTACADO</span>
+                <p>
+                    En GENR, el vóxel de máxima intensidad reportado presentó
+                    un valor Z-MAX de 6.17. Entre las regiones identificadas
+                    se encontraron la corteza fusiforme occipitotemporal,
+                    el giro lingual y regiones frontales.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- RESULTADOS SHAD -->
+        <section class="ntp2-section ntp2-results">
+            <div class="ntp2-section-heading">
+                <span class="ntp2-section-number">04</span>
+                <div>
+                    <span class="ntp2-kicker">RESULTADOS · CONDICIÓN 2</span>
+                    <h2>Actividad cerebral: SHAD</h2>
+                </div>
+            </div>
+
+            <p class="ntp2-section-lead">
+                Se analizaron los conglomerados asociados a SHAD y se
+                identificaron diferentes regiones anatómicas mediante
+                las coordenadas obtenidas en el análisis.
+            </p>
+
+            <figure class="ntp2-figure">
+                <div class="ntp2-figure-heading">
+                    <span>FIGURA 05</span>
+                    <h3>Conglomerados de activación — SHAD</h3>
+                </div>
+
+                <a href="../../img/neurociencia/tp2/renderd_thresh_zstats2_specific.png"
+                   target="_blank" rel="noopener">
+                    <img
+                        src="../../img/neurociencia/tp2/renderd_thresh_zstats2_specific.png"
+                        alt="Mapa de conglomerados de activación para la condición SHAD"
+                        loading="lazy">
+                </a>
+
+                <figcaption>
+                    Mapa de conglomerados obtenidos para la condición SHAD.
+                </figcaption>
+            </figure>
+
+            <div class="ntp2-finding">
+                <span>HALLAZGO DESTACADO</span>
+                <p>
+                    El vóxel de máxima intensidad reportado para SHAD presentó
+                    un valor Z-MAX de 5.96. Entre las regiones identificadas
+                    se encontraron la corteza fusiforme occipitotemporal,
+                    el giro lingual, el giro cingulado posterior,
+                    el giro precentral y el precuneus.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- CONTRASTE GENR > SHAD -->
+        <section class="ntp2-section ntp2-results">
+            <div class="ntp2-section-heading">
+                <span class="ntp2-section-number">05</span>
+                <div>
+                    <span class="ntp2-kicker">ANÁLISIS COMPARATIVO</span>
+                    <h2>Contraste: GENR &gt; SHAD</h2>
+                </div>
+            </div>
+
+            <p class="ntp2-section-lead">
+                Este contraste permitió explorar las regiones con mayor
+                respuesta estadística en GENR en comparación con SHAD.
+            </p>
+
+            <figure class="ntp2-figure">
+                <div class="ntp2-figure-heading">
+                    <span>FIGURA 06</span>
+                    <h3>Conglomerados del contraste GENR &gt; SHAD</h3>
+                </div>
+
+                <a href="../../img/neurociencia/tp2/renderd_thresh_zstats3_specific.png"
+                   target="_blank" rel="noopener">
+                    <img
+                        src="../../img/neurociencia/tp2/renderd_thresh_zstats3_specific.png"
+                        alt="Mapa de conglomerados para el contraste GENR mayor que SHAD"
+                        loading="lazy">
+                </a>
+
+                <figcaption>
+                    Mapa de conglomerados identificados en el contraste
+                    GENR &gt; SHAD.
+                </figcaption>
+            </figure>
+
+            <div class="ntp2-finding">
+                <span>RESULTADO DEL CONTRASTE</span>
+                <p>
+                    Se identificaron regiones frontales, entre ellas el
+                    polo frontal y el giro frontal medio, además de regiones
+                    temporales y supramarginales. El informe distingue el
+                    conglomerado más significativo del vóxel de mayor
+                    intensidad global: este último presentó un Z-MAX de 5.23.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- CONTRASTE SHAD > GENR -->
+        <section class="ntp2-section ntp2-results">
+            <div class="ntp2-section-heading">
+                <span class="ntp2-section-number">06</span>
+                <div>
+                    <span class="ntp2-kicker">ANÁLISIS COMPARATIVO</span>
+                    <h2>Contraste: SHAD &gt; GENR</h2>
+                </div>
+            </div>
+
+            <p class="ntp2-section-lead">
+                Se examinó la respuesta diferencial de SHAD con respecto a
+                GENR para identificar regiones con mayor respuesta
+                estadística en esta condición.
+            </p>
+
+            <figure class="ntp2-figure">
+                <div class="ntp2-figure-heading">
+                    <span>FIGURA 07</span>
+                    <h3>Conglomerados del contraste SHAD &gt; GENR</h3>
+                </div>
+
+                <a href="../../img/neurociencia/tp2/renderd_thresh_zstats4_specific.png"
+                   target="_blank" rel="noopener">
+                    <img
+                        src="../../img/neurociencia/tp2/renderd_thresh_zstats4_specific.png"
+                        alt="Mapa de conglomerados para el contraste SHAD mayor que GENR"
+                        loading="lazy">
+                </a>
+
+                <figcaption>
+                    Mapa de conglomerados identificados en el contraste
+                    SHAD &gt; GENR.
+                </figcaption>
+            </figure>
+
+            <div class="ntp2-finding">
+                <span>REGIONES IDENTIFICADAS</span>
+                <p>
+                    Entre las regiones reportadas se encuentran el giro
+                    precentral, el giro postcentral y la corteza precuneus.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- CONCLUSIONES -->
+        <section class="ntp2-section ntp2-conclusions">
+            <div class="ntp2-section-heading">
+                <span class="ntp2-section-number">07</span>
+                <div>
+                    <span class="ntp2-kicker">CIERRE</span>
+                    <h2>Interpretación y conclusiones</h2>
+                </div>
+            </div>
+
+            <div class="ntp2-conclusion-content">
+                <p>
+                    El análisis permitió identificar patrones de activación
+                    asociados a las condiciones GENR y SHAD, así como
+                    diferencias entre ellas mediante contrastes estadísticos.
+                </p>
+
+                <p>
+                    De acuerdo con la interpretación presentada en el informe,
+                    GENR se relacionó con procesos de reconocimiento de rostros,
+                    palabras y letras, mientras que SHAD se vinculó
+                    principalmente con el reconocimiento de letras.
+                </p>
+
+                <p>
+                    La identificación anatómica también mostró limitaciones:
+                    algunos conglomerados no pudieron asignarse con precisión
+                    mediante AtlasPanel, debido a restricciones de
+                    identificación o a su ubicación cerca de los límites
+                    corticales.
+                </p>
+            </div>
+
+            <p class="ntp2-caution">
+                Estas interpretaciones corresponden a los resultados y al
+                contexto de esta práctica; no constituyen por sí mismas una
+                demostración causal de la función de las regiones identificadas.
+            </p>
+        </section>
+
+
+        <!-- DOCUMENTO -->
+        <section class="ntp2-document">
+            <div>
+                <span class="ntp2-kicker">DOCUMENTACIÓN</span>
+                <h2>Informe de la práctica</h2>
+                <p>
+                    Consulta el documento original con el desarrollo del
+                    procedimiento, las tablas estadísticas y las figuras
+                    completas del análisis.
+                </p>
+            </div>
+
+            <a href="../../documentos/TP2_Angie_Marylin_Alegría.pdf"
+               target="_blank" rel="noopener"
+               class="ntp2-document-link">
+                <span aria-hidden="true">↗</span>
+                Ver informe PDF
+            </a>
+
+            <div class="ntp2-pdf-viewer">
+                <iframe
+                    src="../../documentos/TP2_Angie_Marylin_Alegría.pdf"
+                    title="Informe de Análisis de Componentes Independientes"
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <div class="ntp2-pdf-actions">
+                <a
+                    href="../../documentos/TP2_Angie_Marylin_Alegría.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Abrir informe en otra pestaña ↗
+                </a>
+
+                <a
+                    href="../../documentos/TP2_Angie_Marylin_Alegría"
+                    download>
+                    Descargar PDF ↓
+                </a> 
+            </div>
+        </section>
+
+        <section class="ntp2-next-section">
+
+            <a href="tp1-preprocesamiento.html" class="ntp2-next-card">
+                <span>← VOLVER</span>
+                <strong>TP1. Preparación de imágenes funcionales</strong>
+                <small>Volver al trabajo practico 1 </small>
+            </a>
+
+            <a href="tp3-componentes.html" class="ntp2-next-card ntp1-next-card-right">
+                <span>SIGUIENTE TRABAJO →</span>
+                <strong>TP3 · Análisis de componenetes idependientes </strong>
+                <small>Continuar con el tercer trabajo práctico</small>
+            </a>
+
+        </section>
+    </main>
+
+
+    <footer class="ntp2-footer">
+        <a href="../neurociencia.html">← Volver a Neurociencia Computacional</a>
+        <span>PORTAFOLIO · CIENCIA</span>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,1461 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Arte y Creación | AMA.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --blue: #173F78;
+            --blue-dark: #102B50;
+            --blue-light: #285B91;
+            --yellow: #F2C230;
+            --gold: #D69B32;
+            --gold-light: #EBC96D;
+            --green: #1C7772;
+            --red: #A93432;
+            --cream: #F2E5C5;
+            --cream-dark: #DCCBA5;
+            --ink: #211D19;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--blue-dark);
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* TEXTURA */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 20;
+            opacity: .12;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+        }
+
+        /* NAVEGACIÓN */
+
+        .header {
+            min-height: 76px;
+            padding: 15px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            background: #0c2342;
+            border-bottom: 1px solid rgba(214,155,50,.7);
+            position: relative;
+            z-index: 5;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -2px;
+        }
+
+        .brand span {
+            color: var(--yellow);
+        }
+
+        .header-caption {
+            color: var(--gold-light);
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav a {
+            transition: color .3s;
+        }
+
+        .nav a:hover {
+            color: var(--yellow);
+        }
+
+        /* PORTADA */
+
+        .hero {
+            min-height: 680px;
+            padding: 85px 8%;
+            display: grid;
+            grid-template-columns: .95fr 1.05fr;
+            align-items: center;
+            gap: 65px;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 80% 35%, #28558b 0%, transparent 48%),
+                linear-gradient(125deg, #102b50, #173f78 75%);
+        }
+
+        .hero::before {
+            content: "✳";
+            position: absolute;
+            font-size: 450px;
+            color: rgba(242,194,48,.055);
+            right: -60px;
+            top: -100px;
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: var(--yellow);
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 36px;
+            height: 2px;
+            background: var(--yellow);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(60px, 7vw, 100px);
+            font-weight: 400;
+            line-height: .98;
+            letter-spacing: -4px;
+        }
+
+        .hero h1 em {
+            color: var(--yellow);
+            font-weight: 400;
+        }
+
+        .hero-description {
+            max-width: 430px;
+            margin-top: 30px;
+            font-size: 14px;
+            line-height: 1.9;
+            color: #d5dfeb;
+        }
+
+        .hero-button {
+            display: inline-flex;
+            gap: 15px;
+            align-items: center;
+            margin-top: 38px;
+            padding: 14px 22px;
+            background: var(--yellow);
+            color: var(--blue-dark);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .hero-button:hover {
+            background: #fff0b7;
+            transform: translateY(-3px);
+        }
+
+        .hero-button span {
+            font-size: 17px;
+        }
+
+        /* OBRA PROTAGONISTA */
+
+        .hero-art {
+            height: 490px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-frame {
+            position: absolute;
+            top: 2%;
+            right: 6%;
+            width: 75%;
+            height: 87%;
+            padding: 17px;
+            background: linear-gradient(
+                135deg,
+                #f0d17a,
+                #a87426,
+                #eac768,
+                #956321
+            );
+            border: 2px solid var(--gold-light);
+            box-shadow:
+                0 0 0 5px #173354,
+                0 0 0 7px var(--gold),
+                0 25px 55px rgba(0,0,0,.4);
+            transform: rotate(2deg);
+        }
+
+        .hero-frame img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            border: 3px solid #49351c;
+        }
+
+        .hero-stamp {
+            position: absolute;
+            left: 0;
+            bottom: 2%;
+            width: 135px;
+            height: 135px;
+            border-radius: 50%;
+            background: var(--yellow);
+            color: var(--blue-dark);
+            border: 4px double var(--gold-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            line-height: 1.2;
+            transform: rotate(-10deg);
+            box-shadow: 0 10px 25px rgba(0,0,0,.3);
+        }
+
+        .hero-stamp small {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 8px;
+            letter-spacing: 2px;
+            margin-top: 7px;
+        }
+
+        .hero-reference {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: var(--gold-light);
+        }
+
+        /* BARRA */
+
+        .museum-band {
+            padding: 19px 7%;
+            background: var(--yellow);
+            color: var(--blue-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* INTRODUCCIÓN */
+
+        .intro {
+            padding: 110px 12%;
+            text-align: center;
+            background: var(--cream);
+            color: var(--ink);
+        }
+
+        .section-label {
+            color: var(--red);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 23px;
+        }
+
+        .intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 4.5vw, 60px);
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .intro h2 em {
+            color: var(--blue);
+        }
+
+        .intro p {
+            max-width: 660px;
+            margin: 25px auto 0;
+            font-size: 13px;
+            line-height: 1.9;
+            color: #625746;
+        }
+
+        /* CONTENEDOR DE COLECCIONES */
+
+        .exhibition {
+            padding: 100px 8%;
+            background:
+                radial-gradient(ellipse at 50% 0%, #28558b, transparent 55%),
+                var(--blue-dark);
+        }
+
+        .exhibition-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 20px;
+            border-bottom: 1px solid rgba(235,201,109,.5);
+            padding-bottom: 22px;
+            margin-bottom: 75px;
+        }
+
+        .exhibition-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(37px, 5vw, 57px);
+            font-weight: 400;
+        }
+
+        .exhibition-heading p {
+            color: var(--gold-light);
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* SALAS */
+
+        .room {
+            margin-bottom: 125px;
+            scroll-margin-top: 35px;
+        }
+
+        .room-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .room-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            color: var(--yellow);
+        }
+
+        .room-title h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 400;
+        }
+
+        .room-title p {
+            color: var(--gold-light);
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        .room-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            margin-left: 15px;
+        }
+
+        /* OBRAS */
+
+       .art-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 55px 45px;
+            align-items: start;
+            width: 100%;
+        }
+         .art-piece {
+              width: 100%;
+              margin: 0;
+          }
+       .art-piece:nth-child(2),
+      .art-piece:nth-child(3) {
+       margin-top: 0;
+      }
+
+        .art-piece:nth-child(3) {
+            margin-top: 20px;
+        }
+        .art-frame {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(
+                135deg,
+                #d69b32,
+                #f2d58a,
+                #a87522,
+                #e9c46a
+            );
+            border: 1px solid #d6ad55;
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.22),
+                inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .art-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .art-piece figcaption {
+    margin-top: 16px;
+}
+
+        .art-piece:hover .art-frame img {
+            transform: scale(1.04);
+        }
+
+        .art-caption {
+            padding: 22px 4px 0;
+        }
+
+        .art-index {
+            color: var(--yellow);
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .art-caption h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 400;
+            margin-top: 8px;
+        }
+
+        .art-caption p {
+            color: #c2d0df;
+            font-size: 11px;
+            line-height: 1.8;
+            margin-top: 7px;
+        }
+
+        /* COLECCIÓN DE ACUARELA */
+
+        .watercolor-room {
+            padding: 55px 5%;
+            background: var(--cream);
+            color: var(--ink);
+            margin-left: -8%;
+            margin-right: -8%;
+        }
+
+        .watercolor-room .room-title h3 {
+            color: var(--blue-dark);
+        }
+
+        .watercolor-room .room-title p {
+            color: var(--blue);
+        }
+
+        .watercolor-room .room-number {
+            color: var(--blue);
+        }
+
+        .watercolor-room .room-line {
+            background: linear-gradient(90deg, var(--blue), transparent);
+        }
+
+        .watercolor-room .art-caption h4 {
+            color: var(--blue-dark);
+        }
+
+        .watercolor-room .art-caption p {
+            color: #685d4b;
+        }
+
+        .watercolor-room .art-index {
+            color: var(--red);
+        }
+
+        .watercolor-room .art-frame {
+            background: linear-gradient(
+                135deg,
+                #d8b55c,
+                #f1d78d,
+                #a8792e
+            );
+        }
+
+        /* PIEZA ESPECIAL */
+
+        .special-piece {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center;
+            margin-bottom: 125px;
+            padding: 50px;
+            background: #174c4b;
+            border: 1px solid var(--gold);
+            box-shadow: 0 15px 40px rgba(0,0,0,.2);
+            scroll-margin-top: 30px;
+        }
+
+        .special-image {
+            padding: 14px;
+            background: linear-gradient(135deg, #f2d47d, #a5782e);
+            box-shadow: 0 0 0 4px #174c4b, 0 0 0 5px var(--gold);
+        }
+
+      .special-image {
+          width: 100%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          overflow: visible;
+      }
+
+      .special-image img {
+          display: block;
+          width: 100%;
+          height: auto;
+          max-height: none;
+          object-fit: contain;
+          object-position: center;
+      }
+
+        .special-content .section-label {
+            color: var(--yellow);
+        }
+
+        .special-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(35px, 4vw, 55px);
+            font-weight: 400;
+            line-height: 1.12;
+        }
+
+        .special-content p {
+            margin-top: 20px;
+            color: #d5e2d9;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .special-tag {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 9px 14px;
+            border: 1px solid var(--gold-light);
+            color: var(--gold-light);
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* TEJIDOS */
+
+        .textile-room .room-number {
+            color: #8fc8a4;
+        }
+
+        .textile-room .art-index {
+            color: #a4d8b4;
+        }
+
+        .textile-room .room-title p {
+            color: #a4d8b4;
+        }
+
+        /* TALLER */
+
+        .studio {
+            background: var(--cream);
+            color: var(--ink);
+            padding: 100px 8%;
+        }
+
+        .studio-layout {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .studio-image {
+            padding: 14px;
+            background: linear-gradient(
+                135deg,
+                #e8c66d,
+                #a5762c,
+                #e5c46a
+            );
+            box-shadow: 0 15px 35px rgba(0,0,0,.18);
+        }
+
+        .studio-image img {
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+            display: block;
+            border: 2px solid #60471e;
+        }
+
+        .studio-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 4.5vw, 58px);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .studio-content h2 em {
+            color: var(--red);
+        }
+
+        .studio-content p {
+            color: #685d4b;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-top: 22px;
+        }
+
+        /* CIERRE */
+
+        .closing {
+            padding: 100px 8%;
+            text-align: center;
+            background:
+                radial-gradient(circle at center, #28558b, transparent 70%),
+                var(--blue-dark);
+        }
+
+        .closing h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 5vw, 68px);
+            font-weight: 400;
+        }
+
+        .closing h2 span {
+            color: var(--yellow);
+            font-style: italic;
+        }
+
+        .closing p {
+            color: #d1ddeb;
+            max-width: 550px;
+            margin: 22px auto 0;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .closing a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 24px;
+            background: var(--yellow);
+            color: var(--blue-dark);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .closing a:hover {
+            background: var(--cream);
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 28px 8%;
+            background: #091b32;
+            border-top: 1px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            font-size: 10px;
+            color: #d4c49f;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--cream);
+        }
+
+        .footer-brand span {
+            color: var(--yellow);
+        }
+
+        /* ANIMACIÓN */
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content {
+            animation: appear .9s ease both;
+        }
+
+        .hero-art {
+            animation: appear 1.1s ease both;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-art {
+                height: 430px;
+            }
+
+            .art-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+            .art-piece:nth-child(3) {
+                margin-top: 0;
+            }
+
+            .special-piece {
+                grid-template-columns: 1fr;
+            }
+
+            .studio-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                flex-wrap: wrap;
+            }
+
+            .header-caption {
+                display: none;
+            }
+
+            .nav {
+                width: 100%;
+                gap: 14px;
+                flex-wrap: wrap;
+                font-size: 9px;
+            }
+
+            .hero {
+                padding: 65px 7%;
+            }
+
+            .hero h1 {
+                font-size: 62px;
+            }
+
+            .hero-art {
+                height: 340px;
+            }
+
+            .hero-frame {
+                width: 77%;
+                height: 85%;
+            }
+
+            .hero-stamp {
+                width: 105px;
+                height: 105px;
+                font-size: 15px;
+            }
+
+            .museum-band {
+                justify-content: center;
+                flex-wrap: wrap;
+                text-align: center;
+            }
+
+            .intro {
+                padding: 75px 8%;
+            }
+
+            .exhibition {
+                padding: 70px 7%;
+            }
+
+            .exhibition-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .room-title h3 {
+                font-size: 27px;
+            }
+
+            .room-number {
+                font-size: 40px;
+            }
+            .art-grid {
+              grid-template-columns: 1fr;
+              gap: 38px;
+          }
+
+          .art-piece:nth-child(2),
+          .art-piece:nth-child(3) {
+              margin-top: 0;
+          }
+
+          .art-frame {
+              width: 100%;
+              padding: 9px;
+          }
+
+          .art-frame img {
+              width: 100%;
+              height: auto;
+              max-height: none;
+              object-fit: contain;
+          }
+
+            .watercolor-room {
+                padding: 40px 5%;
+            }
+
+            .special-piece {
+                padding: 25px;
+                gap: 30px;
+            }
+
+            .special-image img {
+                height: 330px;
+            }
+
+            .studio {
+                padding: 70px 7%;
+            }
+
+            .studio-image img {
+                height: 320px;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        .art-caption {
+    padding: 20px 5px 10px;
+    text-align: left;
+}
+
+.art-number {
+    display: block;
+    color: #d69b32;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.art-caption h3 {
+    color: #f2e5c5;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+    margin: 0 0 10px;
+}
+
+.art-caption p {
+    color: #c5bdad;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+    max-width: 500px;
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- CABECERA -->
+    <header class="header">
+
+        <a href="../index.html" class="brand">AMA<span>.</span></a>
+
+        <span class="header-caption">
+            Archivo de arte · Colección personal
+        </span>
+
+        <nav class="nav">
+            <a href="../index.html">Inicio</a>
+            <a href="#acrilico">Pintura</a>
+            <a href="#acuarela">Acuarela</a>
+            <a href="#mariposa">Mariposa</a>
+            <a href="#tejidos">Tejidos</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- PORTADA -->
+        <section class="hero" id="inicio">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">Galería de arte · AMA.</p>
+
+                <h1>
+                    El color<br>
+                    también<br>
+                    <em>cuenta historias.</em>
+                </h1>
+
+                <p class="hero-description">
+                    Un recorrido por mis exploraciones artísticas:
+                    pintura acrílica, acuarela y y tejido.
+                    Diferentes materiales, técnicas y formas de expresión
+                    reunidas en una misma colección.
+                </p>
+
+                <a href="#colecciones" class="hero-button">
+                    Explorar la colección <span>↓</span>
+                </a>
+
+            </div>
+
+            <div class="hero-art">
+
+                <div class="hero-frame">
+                    <!-- OBRA ACRÍLICA PRINCIPAL -->
+                    <img
+                        src="../img/arte/boceto_cuerpo.jfif"
+                        alt="Pintura acrílica de la colección">
+                </div>
+
+                <div class="hero-stamp">
+                    Arte
+                    <br>
+                    y creación
+                    <small>AMA · COLECCIÓN</small>
+                </div>
+
+                <span class="hero-reference">
+                    FIG. 001 · COLECCIÓN PERSONAL
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- FRANJA -->
+        <div class="museum-band">
+            <span>Color y materia</span>
+            <span>Arte · Textura · Experimentación</span>
+            <span>Archivo de creación personal</span>
+        </div>
+
+        <!-- INTRODUCCIÓN -->
+        <section class="intro">
+
+            <p class="section-label">Una colección personal</p>
+
+            <h2>
+                Crear es descubrir nuevas formas de
+                <em>mirar y transformar.</em>
+            </h2>
+
+            <p>
+                La pintura y el tejido son formas distintas de explorar
+                el color, la composición y los materiales. En esta
+                colección conviven obras pictóricas y proyectos
+                elaborados a mano, resultado de la curiosidad y el
+                gusto por experimentar con diferentes técnicas.
+            </p>
+
+        </section>
+
+        <!-- EXPOSICIÓN -->
+        <section class="exhibition" id="colecciones">
+
+            <div class="exhibition-heading">
+                <h2>Salas de exposición</h2>
+                <p>Catálogo · AMA · 2026</p>
+            </div>
+
+            <!-- SALA 01: ACRÍLICOS -->
+            <section class="room" id="acrilico">
+
+                <div class="room-header">
+                    <span class="room-number">I</span>
+
+                    <div class="room-title">
+                        <h3>Pintura acrílica</h3>
+                        <p>Color · Composición · Experimentación</p>
+                    </div>
+
+                    <div class="room-line"></div>
+                </div>
+
+                <div class="art-grid">
+
+                    <figure class="art-piece">
+                        <div class="art-frame">
+                            <img src="../img/arte/collage_manzana.jfif"
+                                 alt="Pintura acrílica de limones y composición colorida">
+                        </div>
+                        <figcaption class="art-caption">
+                            <span class="art-index">Obra 001 · Acrílico</span>
+                            <h4>Obra I</h4>
+                            <p>Pintura acrílica y collage.</p>
+                        </figcaption>
+                    </figure>
+                    <figcaption class="art-caption">
+                        <span class="art-number">01 / ACRÍLICO</span>
+                        <h3>Fragmentos que quedan en el plato</h3>
+                        <p>
+                            La tensión entre el orden y el caos, Lo intímo y casero mezclado con una búsqueda de libertad
+                             formal donde nada está encerrado en una sola regla.
+                        </p>
+
+                         <h3>Descripción</h3>
+                        <p>
+                           Fondos trabajados con manchas y pinceladas intensas en azules profundos, verdes y destellos 
+                           rojos/amarillos, combinados con recortes tipográficos (A, at), un trazo lineal en la esquina superior derecha, pequeñas imágenes enmarcadas en blanco en la zona inferior y una pluma azul integrada casi como un puente táctil entre el centro y la base. En la esquina inferior izquierda asoma un fragmento fotográfico de tonos cálidos (naranjas y amarillos)
+                       </p>
+
+                         <h3>Técnica</h3>
+                        <p>
+                           Pintura acrílica (visible en los fondos manchados, la textura brillante en zonas y las herramientas 
+                           de trabajo en el primer plano).
+
+                         Collage y transferencias (recortes de texto, ilustración puntillista de los frutos, fragmentos gráficos y fotografía).
+                       </p>
+                          </figcaption>
+
+
+                    <figure class="art-piece">
+                        <div class="art-frame">
+                            <img src="../img/arte/pintura_flores_plumas.jfif"
+                                 alt="Segunda pintura acrílica">
+                        </div>
+                        <figcaption class="art-caption">
+                            <span class="art-index">Obra 002 · Acrílico</span>
+                            <h4>Obra II</h4>
+                            <p>Pintura acrílica.</p>
+                        </figcaption>
+                    </figure>
+
+
+                     <figcaption class="art-caption">
+                        <span class="art-number">02 / ACRÍLICO</span>
+                        <h3> Lo natural y lo artificial que queda en el aire</h3>
+                        <p>
+                        En esta composición sobre fondo claro, la belleza natural de las flores se impone 
+                        frente a la apariencia artificial de las plumas. Las flores —dos rojas con matices
+                         profundos y un tallo curvo, junto a una corola oscura de cuatro lóbulos con 
+                         sutiles brillos— presentan una presencia compacta, orgánica y contenida.
+                          En contraste, las dos plumas de la parte inferior lucen despeinadas y desaliñadas,
+                           construidas con trazos sueltos y fragmentados en verdes, azules, rojos y 
+                           destellos amarillos que evidencian el artificio y la falta de cohesión frente 
+                           a lo genuino.
+                        </p>
+
+
+                         <h3>Técnica</h3>
+                        <p>
+                           pintura acrílica trabajada con pinceladas cortas y texturizadas
+                       </p>
+                          </figcaption>
+
+                    <figure class="art-piece">
+                        <div class="art-frame">
+                            <img src="../img/arte/abstracto_llamas_color.jfif"
+                                 alt="Tercera pintura acrílica">
+                        </div>
+                        <figcaption class="art-caption">
+                            <span class="art-index">Obra 003 · Acrílico</span>
+                            <h4>Obra III</h4>
+                            <p>Pintura acrílica.</p>
+                        </figcaption>
+                    </figure>
+<figcaption class="art-caption">
+                        <span class="art-number">03 / ACRÍLICO</span>
+                        <h3>Borde de las llamas</h3>
+                        <p>
+                      Tensión entre la calma que intenta sostenerse y el fuego que presiona por salir.
+                       Una mezcla de dolor, inconformidad y desborde emocional donde el orden parece 
+                       insuficiente para contener lo que se siente.
+                        </p>
+ <h3>Descripción</h3>
+                        <p>
+                           Es una pintura abstracta de formato vertical montada sobre caballete, 
+                           construida mediante un mosaico denso y orgánico de formas sinuosas separadas 
+                           por contornos oscuros bien marcados. Conviven azules intensos, rojos, 
+                           amarillos brillantes, verdes, tonos tierra/naranja y destellos blancos.
+                       </p>
+
+                         <h3>Técnica</h3>
+                        <p>
+                           Es una pintura acrílica, trabajada con capas de color saturado y contornos oscuros definidos a pincel,
+                            con zonas de empaste o pincelada más suave en el centro azul y algunos toques de luz blancos
+                             y amarillos
+                       </p>
+                          </figcaption>
+                    <figure class="art-piece">
+                        <div class="art-frame">
+                            <img src="../img/arte/boceto_cuerpo.jfif"
+                                 alt="Cuarta pintura acrílica">
+                        </div>
+                        <figcaption class="art-caption">
+                            <span class="art-index">Obra 004 · Acrílico</span>
+                            <h4>Obra IV</h4>
+                            <p>Pintura acrílica.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figcaption class="art-caption">
+                        <span class="art-number">03 / ACRÍLICO</span>
+                        <h3>Tensión de un cuerpo en nudo y curva</h3>
+                        <p>
+                      Una silueta hecha de urgencia y desgarro suave, donde el rojo pesa como savia o memoria 
+                      y el trazo queda suspendido, a medio camino entre el grito y el respiro.
+                        </p>
+
+                         <h3>Técnica</h3>
+                        <p>
+                          Es un boceto pictórico de trazo rápido sobre papel, trabajado con pintura acrílica
+                       </p>
+                          </figcaption>
+
+                </div>
+
+                
+
+            </section>
+
+            <!-- SALA 02: ACUARELAS -->
+            <section class="room watercolor-room" id="acuarela">
+
+                <div class="room-header">
+                    <span class="room-number">II</span>
+
+                    <div class="room-title">
+                        <h3>Acuarelas</h3>
+                        <p>Agua · Transparencia · Pigmento</p>
+                    </div>
+
+                    <div class="room-line"></div>
+                </div>
+
+                <div class="art-grid">
+
+                    <figure class="art-piece">
+                        <div class="art-frame">
+                            <img src="../img/arte/arandanos.jfif"
+                                 alt="Primera pintura en acuarela">
+                        </div>
+                        <figcaption class="art-caption">
+                            <span class="art-index">Obra 005 · Acuarela</span>
+                            <h4>Acuarela I</h4>
+                            <p>Arándanos en suspensión.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="art-piece">
+                        <div class="art-frame">
+                            <img src="../img/arte/frutas.jfif"
+                                 alt="Segunda pintura en acuarela">
+                        </div>
+                        <figcaption class="art-caption">
+                            <span class="art-index">Obra 006 · Acuarela</span>
+                            <h4>Acuarela II</h4>
+                            <p>Frescor frutal en mesa.</p>
+                        </figcaption>
+                    </figure>
+
+                </div>
+
+            </section>
+
+            <!-- SALA 03: ALAS DE MARIPOSA -->
+            <section class="room" id="mariposa">
+
+                <div class="room-header">
+                    <span class="room-number">III</span>
+
+                    <div class="room-title">
+                        <h3>Formas de la naturaleza</h3>
+                        <p>Tejido · Forma · Inspiración natural</p>
+                    </div>
+
+                    <div class="room-line"></div>
+                </div>
+
+                <div class="special-piece">
+
+                    <div class="special-image">
+                        <img src="../img/arte/alas-mariposa.jfif"
+                             alt="Alas de mariposa tejidas">
+                    </div>
+
+                    <div class="special-content">
+
+                        <p class="section-label">
+                            Pieza especial · Arte textil
+                        </p>
+
+                        <h3>Alas de mariposa</h3>
+
+                        <p>
+                            Una creación  que explora las formas
+                            y la delicadeza de las alas de mariposa
+                            mediante el trabajo de la pintura.
+                        </p>
+
+                        <span class="special-tag">
+                            Pintura textil
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- SALA 04: TEJIDOS -->
+            <section class="room textile-room" id="tejidos">
+
+                <div class="room-header">
+                    <span class="room-number">IV</span>
+
+                    <div class="room-title">
+                        <h3>Arte textil</h3>
+                        <p>Hilos · Tramas · Creación artesanal</p>
+                    </div>
+
+                    <div class="room-line"></div>
+                </div>
+
+                <div class="art-grid">
+
+                    <figure class="art-piece">
+                        <div class="art-frame">
+                            <img src="../img/arte/bolsos_tejidos.jfif"
+                                 alt="Primer proyecto tejido">
+                        </div>
+                        <figcaption class="art-caption">
+                            <span class="art-index">Obra 007 · Textil</span>
+                            <h4>Proyecto textil I</h4>
+                            <p>Bolso mandarina y Bolso brisa.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="art-piece">
+                        <div class="art-frame">
+                            <img src="../img/arte/tej_monedero.jfif"
+                                 alt="Segundo proyecto tejido">
+                        </div>
+                        <figcaption class="art-caption">
+                            <span class="art-index">Obra 008 · Textil</span>
+                            <h4>Proyecto textil II</h4>
+                            <p>Monedero pétalo.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="art-piece">
+                        <div class="art-frame">
+                            <img src="../img/arte/tej_sandia.jfif"
+                                 alt="Tercer proyecto tejido">
+                        </div>
+                        <figcaption class="art-caption">
+                            <span class="art-index">Obra 009 · Textil</span>
+                            <h4>Proyecto textil III</h4>
+                            <p>Bocado de sandía.</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="art-piece">
+                        <div class="art-frame">
+                            <img src="../img/arte/bolsita_rayas.jfif"
+                                 alt="Cuarto proyecto tejido">
+                        </div>
+                        <figcaption class="art-caption">
+                            <span class="art-index">Obra 010 · Textil</span>
+                            <h4>Proyecto textil IV</h4>
+                            <p>Bolsa franja tropical</p>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="art-piece">
+                        <div class="art-frame">
+                            <img src="../img/arte/zapatito.jfif"
+                                 alt="Quinto proyecto tejido">
+                        </div>
+                        <figcaption class="art-caption">
+                            <span class="art-index">Obra 011 · Textil</span>
+                            <h4>Proyecto textil V-endesarrollo</h4>
+                            <p>Pasitos de selva</p>
+                        </figcaption>
+                    </figure>
+
+                </div>
+
+            </section>
+
+            <!-- PIEZA GIRASOL -->
+            <section class="special-piece" id="girasol">
+
+                <div class="special-image">
+                    <img src="../img/arte/Girasol_jarron.jfif"
+                         alt="Proyecto tejido con una girasol eterna">
+                </div>
+
+                <div class="special-content">
+
+                    <p class="section-label">
+                        Pieza destacada · Creación textil
+                    </p>
+
+                    <h3>Un girasol que permanece</h3>
+
+                    <p>
+                        Una creación tejida inspirada en el girasol,
+                        donde el trabajo artesanal transforma los
+                        materiales en una pieza floral duradera.
+                    </p>
+
+                    <span class="special-tag">
+                        Colección especial
+                    </span>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- ESPACIO DE TRABAJO -->
+        <section class="studio" id="taller">
+
+            <div class="studio-layout">
+
+                <div class="studio-image">
+                    <img src="../img/arte/espacio_trabajo.jfif"
+                         alt="Espacio personal de trabajo y creación artística">
+                </div>
+
+                <div class="studio-content">
+
+                    <p class="section-label">
+                        Detrás de las obras
+                    </p>
+
+                    <h2>
+                        El lugar donde las ideas
+                        <em>toman forma.</em>
+                    </h2>
+
+                    <p>
+                        Un espacio para experimentar, combinar materiales,
+                        explorar colores y desarrollar proyectos.
+                        Aquí conviven herramientas, pinturas, hilos
+                        y procesos creativos.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CIERRE -->
+        <section class="closing">
+
+            <p class="eyebrow" style="justify-content:center;">
+                Arte y creación
+            </p>
+
+            <h2>
+                Siempre hay algo nuevo<br>
+                por <span>imaginar.</span>
+            </h2>
+
+            <p>
+                Una colección que reúne distintas maneras de explorar
+                la creatividad a través del color, la materia y las manos.
+            </p>
+
+            <a href="../index.html">
+                Volver al portafolio ↗
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- PIE -->
+    <footer>
+
+        <span class="footer-brand">AMA<span>.</span></span>
+
+        <span>Archivo personal de arte y creación</span>
+
+        <span>© 2026</span>
+
+    </footer>
+
+</body>
+</html>

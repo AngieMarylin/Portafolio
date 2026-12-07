@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Análisis de Componentes Independientes (ICA) aplicado a datos de resonancia magnética funcional mediante MELODIC de FSL.">
+    <title>Análisis de Componentes Independientes | Neurociencia Computacional</title>
+
+    <link rel="stylesheet" href="../../css/neuro-tp3.css">
+</head>
+
+<body class="ntp3-page">
+
+    <header class="ntp3-header">
+        <a class="ntp3-back" href="../neurociencia.html">
+            <span aria-hidden="true">←</span> Neurociencia computacional
+        </a>
+        <span class="ntp3-header-label">PRÁCTICA 03 / ICA</span>
+    </header>
+
+    <main>
+
+        <!-- PORTADA -->
+        <section class="ntp3-hero">
+            <div class="ntp3-hero-content">
+                <span class="ntp3-eyebrow">NEUROCIENCIA COMPUTACIONAL · UNSAM</span>
+
+                <h1>Análisis de<br><span>Componentes Independientes</span></h1>
+
+                <p class="ntp3-hero-description">
+                    Separación y clasificación de componentes de señales de
+                    resonancia magnética funcional mediante ICA, utilizando
+                    la herramienta MELODIC de FSL.
+                </p>
+
+                <div class="ntp3-tags">
+                    <span>fMRI</span>
+                    <span>ICA</span>
+                    <span>MELODIC</span>
+                    <span>FSL</span>
+                </div>
+            </div>
+
+            <div class="ntp3-hero-visual" aria-hidden="true">
+                <div class="ntp3-orbit ntp3-orbit-one"></div>
+                <div class="ntp3-orbit ntp3-orbit-two"></div>
+                <div class="ntp3-orbit ntp3-orbit-three"></div>
+                <div class="ntp3-visual-center">ICA</div>
+                <span class="ntp3-visual-node node-one">IC 01</span>
+                <span class="ntp3-visual-node node-two">IC 05</span>
+                <span class="ntp3-visual-node node-three">IC 10</span>
+            </div>
+
+            <div class="ntp3-hero-index">
+                <span>03</span>
+                <span>ANÁLISIS DE SEÑALES</span>
+            </div>
+        </section>
+
+
+        <!-- INTRODUCCIÓN -->
+        <section class="ntp3-section ntp3-intro">
+            <div class="ntp3-section-heading">
+                <span class="ntp3-section-number">01 / FUNDAMENTO</span>
+                <h2>Separar las fuentes de información</h2>
+            </div>
+
+            <div class="ntp3-intro-grid">
+                <div>
+                    <p class="ntp3-lead">
+                        El Análisis de Componentes Independientes (ICA) permite
+                        descomponer una señal compleja en componentes
+                        estadísticamente independientes.
+                    </p>
+
+                    <p>
+                        En resonancia magnética funcional (fMRI), cada
+                        componente puede representarse mediante un mapa
+                        espacial y una serie temporal. Esta descomposición
+                        permite explorar patrones de actividad y distinguir
+                        posibles señales de origen neuronal de componentes
+                        asociados al ruido.
+                    </p>
+                </div>
+
+                <aside class="ntp3-concept-card">
+                    <span class="ntp3-card-kicker">OBJETIVO</span>
+                    <h3>Identificar y caracterizar componentes</h3>
+                    <p>
+                        Obtener componentes independientes de un registro
+                        fMRI y examinar sus características temporales y
+                        espectrales para realizar una clasificación manual.
+                    </p>
+                </aside>
+            </div>
+        </section>
+
+
+        <!-- METODOLOGÍA -->
+        <section class="ntp3-section">
+            <div class="ntp3-section-heading">
+                <span class="ntp3-section-number">02 / METODOLOGÍA</span>
+                <h2>Procesamiento con MELODIC</h2>
+            </div>
+
+            <p class="ntp3-section-intro">
+                Se utilizó MELODIC (Multivariate Exploratory Linear Optimized
+                Decomposition into Independent Components), herramienta
+                integrada en FSL para realizar análisis de componentes
+                independientes.
+            </p>
+
+            <div class="ntp3-process-grid">
+                <article class="ntp3-process-card">
+                    <span class="ntp3-process-index">01</span>
+                    <h3>Datos de entrada</h3>
+                    <p>
+                        Se trabajó con el registro
+                        <strong>CON4 17-resting.nii.gz</strong>, correspondiente
+                        a un único sujeto.
+                    </p>
+                </article>
+
+                <article class="ntp3-process-card">
+                    <span class="ntp3-process-index">02</span>
+                    <h3>Preparación</h3>
+                    <p>
+                        El registro original contenía 500 volúmenes. Se
+                        eliminaron los primeros 400 para trabajar con
+                        100 volúmenes.
+                    </p>
+                </article>
+
+                <article class="ntp3-process-card">
+                    <span class="ntp3-process-index">03</span>
+                    <h3>Preprocesamiento</h3>
+                    <p>
+                        Se configuró el corte temporal intercalado y un
+                        suavizado espacial con FWHM de 4 mm, junto con los
+                        parámetros de preparación indicados en el informe.
+                    </p>
+                </article>
+
+                <article class="ntp3-process-card">
+                    <span class="ntp3-process-index">04</span>
+                    <h3>Estimación ICA</h3>
+                    <p>
+                        Se desactivó la estimación automática de dimensionalidad
+                        y se estableció la extracción de
+                        <strong>10 componentes independientes</strong>.
+                    </p>
+                </article>
+            </div>
+
+            <div class="ntp3-method-note">
+                <span class="ntp3-note-symbol">i</span>
+                <p>
+                    Este primer análisis correspondió a una ICA de sesión
+                    única, aplicada a los datos de un solo sujeto.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- FIGURA 1 -->
+        <section class="ntp3-section ntp3-evidence-section">
+            <div class="ntp3-section-heading">
+                <span class="ntp3-section-number">03 / RESULTADOS</span>
+                <h2>Extracción de componentes independientes</h2>
+            </div>
+
+            <p class="ntp3-section-intro">
+                MELODIC generó diez componentes independientes. Para cada
+                componente se examinó la serie temporal y su espectro de
+                potencia, con el propósito de observar sus características.
+            </p>
+
+            <figure class="ntp3-figure">
+                <div class="ntp3-image-grid ntp3-grid-ten">
+                    <img src="../../img/neurociencia/tp3/c1.png" alt="Componente independiente 1: serie temporal y espectro de potencia" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/c2.png" alt="Componente independiente 2: serie temporal y espectro de potencia" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/c3.png" alt="Componente independiente 3: serie temporal y espectro de potencia" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/c4.png" alt="Componente independiente 4: serie temporal y espectro de potencia" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/c5.png" alt="Componente independiente 5: serie temporal y espectro de potencia" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/c6.png" alt="Componente independiente 6: serie temporal y espectro de potencia" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/c7.png" alt="Componente independiente 7: serie temporal y espectro de potencia" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/c8.png" alt="Componente independiente 8: serie temporal y espectro de potencia" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/c9.png" alt="Componente independiente 9: serie temporal y espectro de potencia" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/c10.png" alt="Componente independiente 10: serie temporal y espectro de potencia" loading="lazy">
+                </div>
+
+                <figcaption>
+                    <strong>Figura 1.</strong> Componentes independientes
+                    obtenidos mediante MELODIC. Se muestran sus series
+                    temporales y espectros de potencia.
+                </figcaption>
+            </figure>
+
+            <div class="ntp3-analysis-highlight">
+                <div>
+                    <span class="ntp3-card-kicker">OBSERVACIÓN DEL INFORME</span>
+                    <h3>Comparación entre IC 9 e IC 10</h3>
+                </div>
+
+                <p>
+                    Se observaron diferencias entre ambos componentes. La
+                    IC 10 presentó una serie temporal más suave y un espectro
+                    concentrado principalmente en bajas frecuencias,
+                    características compatibles con una posible señal real.
+                    En contraste, la IC 9 mostró cambios bruscos en el tiempo
+                    y picos distribuidos en el espectro, rasgos compatibles
+                    con ruido.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- CLASIFICACIÓN -->
+        <section class="ntp3-section">
+            <div class="ntp3-section-heading">
+                <span class="ntp3-section-number">04 / CLASIFICACIÓN</span>
+                <h2>Identificación de señales y ruido</h2>
+            </div>
+
+            <div class="ntp3-intro-grid ntp3-classification-intro">
+                <div>
+                    <p class="ntp3-lead">
+                        La clasificación manual se realizó a partir de un
+                        conjunto de resultados ICA proporcionado para el
+                        análisis.
+                    </p>
+                    <p>
+                        Debido a que los diez componentes de la primera
+                        extracción no permitían realizar una diferenciación
+                        suficientemente clara, se utilizaron resultados de
+                        otro análisis con 500 volúmenes y 70 componentes
+                        independientes.
+                    </p>
+                </div>
+
+                <aside class="ntp3-concept-card">
+                    <span class="ntp3-card-kicker">CRITERIO DE ANÁLISIS</span>
+                    <h3>Tiempo + frecuencia</h3>
+                    <p>
+                        La observación conjunta de las series temporales y
+                        los espectros de potencia permitió comparar el
+                        comportamiento de los componentes.
+                    </p>
+                </aside>
+            </div>
+
+            <div class="ntp3-criteria-grid">
+                <article class="ntp3-criterion ntp3-noise">
+                    <span class="ntp3-criterion-label">POSIBLES COMPONENTES DE RUIDO</span>
+                    <h3>Variaciones abruptas y frecuencias altas</h3>
+                    <ul>
+                        <li>Picos frecuentes distribuidos en el espectro.</li>
+                        <li>Contenido de alta frecuencia.</li>
+                        <li>Cambios repentinos en la serie temporal.</li>
+                    </ul>
+                </article>
+
+                <article class="ntp3-criterion ntp3-signal">
+                    <span class="ntp3-criterion-label">POSIBLES SEÑALES REALES</span>
+                    <h3>Comportamiento temporal más suave</h3>
+                    <ul>
+                        <li>Predominio de bajas frecuencias.</li>
+                        <li>Menor cantidad de picos espectrales.</li>
+                        <li>Series temporales sin saltos repentinos notorios.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- IC27 -->
+        <section class="ntp3-section ntp3-ic27-section">
+            <div class="ntp3-section-heading">
+                <span class="ntp3-section-number">05 / CASO DE ANÁLISIS</span>
+                <h2>Un componente difícil de clasificar</h2>
+            </div>
+
+            <p class="ntp3-section-intro">
+                La IC27 permitió observar que la clasificación no siempre
+                es evidente. Sus características no correspondían de manera
+                clara a todos los criterios definidos para ruido o señal real.
+            </p>
+
+            <div class="ntp3-ic27-grid">
+                <figure class="ntp3-figure ntp3-single-figure">
+                    <img src="../../img/neurociencia/tp3/CONCLUSION1.png" alt="Serie temporal del componente IC27" loading="lazy">
+                    <figcaption>
+                        <strong>Figura 2.</strong> Serie temporal del componente IC27.
+                    </figcaption>
+                </figure>
+
+                <figure class="ntp3-figure ntp3-single-figure">
+                    <img src="../../img/neurociencia/tp3/CONCLUSION1PS.png" alt="Espectro de potencia del componente IC27" loading="lazy">
+                    <figcaption>
+                        <strong>Figura 3.</strong> Espectro de potencia del componente IC27.
+                    </figcaption>
+                </figure>
+            </div>
+
+            <div class="ntp3-ambiguity-note">
+                <span class="ntp3-note-symbol">!</span>
+                <div>
+                    <h3>Resultado no concluyente</h3>
+                    <p>
+                        La IC27 no presentó un predominio marcado de altas
+                        frecuencias ni variaciones temporales abruptas.
+                        Sin embargo, tampoco mostró características
+                        suficientemente definidas para clasificarla con
+                        seguridad como señal real. El caso evidencia que la
+                        inspección manual puede involucrar componentes
+                        ambiguas y depender de la experiencia de quien analiza.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- RUIDO -->
+        <section class="ntp3-section ntp3-evidence-section">
+            <div class="ntp3-section-heading">
+                <span class="ntp3-section-number">06 / RESULTADOS DE CLASIFICACIÓN</span>
+                <h2>Componentes identificadas como ruido</h2>
+            </div>
+
+            <p class="ntp3-section-intro">
+                Se seleccionaron cinco componentes como ejemplos de ruido.
+                En ellos se observaron patrones espectrales y temporales
+                compatibles con las características descritas en los
+                criterios de clasificación.
+            </p>
+
+            <figure class="ntp3-figure">
+                <div class="ntp3-image-grid ntp3-grid-five">
+                    <img src="../../img/neurociencia/tp3/RC5.png" alt="Componente RC5 clasificada como ruido" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/RC9.png" alt="Componente RC9 clasificada como ruido" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/RC21.png" alt="Componente RC21 clasificada como ruido" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/RC41.png" alt="Componente RC41 clasificada como ruido" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/RC50.png" alt="Componente RC50 clasificada como ruido" loading="lazy">
+                </div>
+
+                <figcaption>
+                    <strong>Figura 4.</strong> Ejemplos de cinco componentes
+                    clasificadas manualmente como ruido. Las series
+                    temporales se muestran en azul y los espectros de
+                    potencia en rojo.
+                </figcaption>
+            </figure>
+        </section>
+
+
+        <!-- SEÑAL REAL -->
+        <section class="ntp3-section ntp3-evidence-section">
+            <div class="ntp3-section-heading">
+                <span class="ntp3-section-number">07 / RESULTADOS DE CLASIFICACIÓN</span>
+                <h2>Componentes identificadas como señal real</h2>
+            </div>
+
+            <p class="ntp3-section-intro">
+                También se seleccionaron cinco componentes como ejemplos
+                de señal real. En comparación con los componentes
+                clasificados como ruido, presentaron un comportamiento
+                temporal más suave y una mayor concentración de potencia
+                en bajas frecuencias.
+            </p>
+
+            <figure class="ntp3-figure">
+                <div class="ntp3-image-grid ntp3-grid-five">
+                    <img src="../../img/neurociencia/tp3/SV12.png" alt="Componente SV12 clasificada como señal real" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/SV15.png" alt="Componente SV15 clasificada como señal real" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/SV19.png" alt="Componente SV19 clasificada como señal real" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/SV34.png" alt="Componente SV34 clasificada como señal real" loading="lazy">
+                    <img src="../../img/neurociencia/tp3/SV45.png" alt="Componente SV45 clasificada como señal real" loading="lazy">
+                </div>
+
+                <figcaption>
+                    <strong>Figura 5.</strong> Ejemplos de cinco componentes
+                    clasificadas manualmente como señal real. Las series
+                    temporales se muestran en azul y los espectros de
+                    potencia en rojo.
+                </figcaption>
+            </figure>
+        </section>
+        
+<!-- INFORME PDF -->
+<section class="ntp3-section ntp3-pdf-section">
+    <div class="ntp3-section-heading">
+        <span class="ntp3-section-number">08 / DOCUMENTACIÓN</span>
+        <h2>Consultar informe completo</h2>
+    </div>
+
+    <p class="ntp3-section-intro">
+        Consulta el documento académico original, donde se presenta
+        el procedimiento experimental, la configuración de MELODIC,
+        el análisis de componentes y los resultados obtenidos.
+    </p>
+
+    <div class="ntp3-pdf-container">
+        <div class="ntp3-pdf-header">
+            <div>
+                <span class="ntp3-pdf-label">DOCUMENTO ACADÉMICO</span>
+                <h3>Informe de Neurociencia Computacional</h3>
+                <p>Práctica: Análisis de Componentes Independientes</p>
+            </div>
+
+            <span class="ntp3-pdf-format">PDF</span>
+        </div>
+
+        <div class="ntp3-pdf-viewer">
+            <iframe
+                src="../../documentos/TP3.pdf"
+                title="Informe de Análisis de Componentes Independientes"
+                loading="lazy">
+            </iframe>
+        </div>
+
+        <div class="ntp3-pdf-actions">
+            <a
+                href="../../documentos/TP3.pdf"
+                target="_blank"
+                rel="noopener noreferrer">
+                Abrir informe en otra pestaña ↗
+            </a>
+
+            <a
+                href="../../documentos/TP3.pdf"
+                download>
+                Descargar PDF ↓
+            </a>
+        </div>
+    </div>
+</section>
+
+
+        <!-- CONCLUSIONES -->
+        <section class="ntp3-section ntp3-conclusions">
+            <div class="ntp3-section-heading">
+                <span class="ntp3-section-number">08 / CONCLUSIONES</span>
+                <h2>Interpretar los componentes</h2>
+            </div>
+
+            <div class="ntp3-conclusion-grid">
+                <article>
+                    <span class="ntp3-conclusion-number">01</span>
+                    <h3>Descomposición</h3>
+                    <p>
+                        MELODIC permitió obtener diez componentes
+                        independientes a partir del registro fMRI
+                        seleccionado.
+                    </p>
+                </article>
+
+                <article>
+                    <span class="ntp3-conclusion-number">02</span>
+                    <h3>Características diferenciadoras</h3>
+                    <p>
+                        La distribución de frecuencias y la variabilidad
+                        temporal aportaron criterios para distinguir
+                        componentes potencialmente asociados al ruido
+                        o a señales reales.
+                    </p>
+                </article>
+
+                <article>
+                    <span class="ntp3-conclusion-number">03</span>
+                    <h3>Ambigüedad</h3>
+                    <p>
+                        No todos los componentes pudieron clasificarse
+                        de forma inequívoca. La inspección manual requiere
+                        interpretar conjuntamente diferentes características.
+                    </p>
+                </article>
+            </div>
+
+            <div class="ntp3-final-statement">
+                <span>IDEA CENTRAL</span>
+                <p>
+                    La separación de componentes es un punto de partida:
+                    comprender su naturaleza requiere analizar tanto su
+                    comportamiento temporal como su contenido espectral.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+
+    <footer class="ntp3-footer">
+        <a href="../neurociencia.html">← Volver a Neurociencia Computacional</a>
+        <span>PORTAFOLIO · CIENCIA Y TECNOLOGÍA</span>
+    </footer>
+
+</body>
+</html>

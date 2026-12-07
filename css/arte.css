@@ -1,0 +1,358 @@
+
+/* =========================================
+   ARTE Y CREACIÓN
+========================================= */
+
+.art-page {
+  --art-bg: #101722;
+  --art-text: #f1f0ed;
+  --art-muted: #a9b2bd;
+  --art-orange: #f1a16b;
+  --art-pink: #dc8cae;
+  --art-purple: #a78bfa;
+  --art-line: rgba(220,230,240,.15);
+  color: var(--art-text);
+}
+
+.art-shell {
+  width: min(1160px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.art-hero {
+  min-height: 740px;
+  padding: 150px max(24px, calc((100vw - 1160px)/2)) 85px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.art-hero-image {
+  position: absolute;
+  top: 125px;
+  right: max(24px, calc((100vw - 1160px)/2));
+  width: 53%;
+  height: 520px;
+  border-radius: 5px;
+  overflow: hidden;
+  opacity: .78;
+}
+
+.art-hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #101722 0%, transparent 65%),
+              linear-gradient(0deg, rgba(16,23,34,.3), transparent 40%);
+}
+
+.art-hero-image img,
+.art-work img,
+.art-craft-image img,
+.art-process-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.art-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 690px;
+}
+
+.art-eyebrow {
+  color: var(--art-orange);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+
+.art-hero h1 {
+  max-width: 690px;
+  margin: 24px 0;
+  font: 600 clamp(3.2rem, 7vw, 6.5rem)/.98 'Space Grotesk', sans-serif;
+  letter-spacing: -.07em;
+}
+
+.art-hero h1 span,
+.art-section-heading h2 span,
+.art-craft-copy h2 span,
+.art-closing h2 span {
+  color: var(--art-orange);
+}
+
+.art-hero-content > p:not(.art-eyebrow) {
+  max-width: 520px;
+  color: var(--art-muted);
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.art-link {
+  display: inline-block;
+  margin-top: 28px;
+  padding-bottom: 9px;
+  color: var(--art-text);
+  border-bottom: 1px solid var(--art-orange);
+  text-decoration: none;
+  font-size: .8rem;
+  letter-spacing: .12em;
+}
+
+.art-hero-index {
+  position: absolute;
+  right: max(24px, calc((100vw - 1160px)/2));
+  bottom: 55px;
+  color: var(--art-muted);
+  font-size: .7rem;
+  letter-spacing: .16em;
+}
+
+.art-section {
+  padding-top: 90px;
+  padding-bottom: 90px;
+  border-top: 1px solid var(--art-line);
+  scroll-margin-top: 90px;
+}
+
+.art-section-heading {
+  margin-bottom: 40px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 45px;
+}
+
+.art-section-heading h2,
+.art-craft-copy h2,
+.art-closing h2 {
+  margin: 12px 0;
+  font: 600 clamp(2.2rem, 4vw, 4rem)/1.05 'Space Grotesk', sans-serif;
+  letter-spacing: -.06em;
+}
+
+.art-section-heading > p {
+  max-width: 390px;
+  color: var(--art-muted);
+  line-height: 1.8;
+}
+
+.art-work-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  grid-template-rows: 300px 300px;
+  gap: 18px;
+}
+
+.art-work {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  background: #1b2635;
+}
+
+.art-work-feature {
+  grid-row: span 2;
+}
+
+.art-work img {
+  transition: transform .65s ease;
+}
+
+.art-work:hover img {
+  transform: scale(1.045);
+}
+
+.art-work::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(8,12,20,.9));
+  pointer-events: none;
+}
+
+.art-work figcaption {
+  position: absolute;
+  z-index: 1;
+  left: 22px;
+  right: 22px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.art-work figcaption > span {
+  color: var(--art-orange);
+  font: 600 1rem 'Space Grotesk', sans-serif;
+}
+
+.art-work figcaption strong,
+.art-work figcaption small {
+  display: block;
+}
+
+.art-work figcaption small {
+  margin-top: 5px;
+  color: #c1c9d2;
+  font-size: .75rem;
+}
+
+.art-craft-section {
+  padding: 90px 0;
+  background:
+    radial-gradient(circle at 10% 40%, rgba(220,140,174,.12), transparent 30%),
+    rgba(25,36,52,.58);
+  border-top: 1px solid var(--art-line);
+  border-bottom: 1px solid var(--art-line);
+}
+
+.art-craft-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.art-craft-copy > p:not(.art-eyebrow) {
+  color: var(--art-muted);
+  line-height: 1.9;
+}
+
+.art-craft-image {
+  height: 430px;
+  position: relative;
+  overflow: hidden;
+}
+
+.art-craft-image span {
+  position: absolute;
+  bottom: 18px;
+  left: 20px;
+  padding: 10px 13px;
+  color: white;
+  background: rgba(12,17,26,.7);
+  font-size: .65rem;
+  letter-spacing: .13em;
+}
+
+.art-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.art-process-grid figure {
+  height: 290px;
+  margin: 0;
+  overflow: hidden;
+  background: #1b2635;
+}
+
+.art-process-grid img {
+  height: 245px;
+  transition: transform .5s ease;
+}
+
+.art-process-grid figure:hover img {
+  transform: scale(1.04);
+}
+
+.art-process-grid figcaption {
+  padding: 12px 14px;
+  color: var(--art-muted);
+  font-size: .8rem;
+}
+
+.art-closing {
+  padding-top: 100px;
+  padding-bottom: 110px;
+  text-align: center;
+}
+
+.art-closing > p {
+  color: var(--art-pink);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+
+.art-closing h2 {
+  max-width: 700px;
+  margin: 22px auto 30px;
+}
+
+.art-closing > a {
+  color: var(--art-text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--art-orange);
+  padding-bottom: 8px;
+}
+
+@media (max-width: 760px) {
+  .art-shell {
+    width: min(100% - 32px, 600px);
+  }
+
+  .art-hero {
+    min-height: 700px;
+    padding: 145px 24px 90px;
+    align-items: end;
+  }
+
+  .art-hero-image {
+    top: 110px;
+    right: 0;
+    width: 90%;
+    height: 390px;
+    opacity: .48;
+  }
+
+  .art-hero-content {
+    margin-bottom: 35px;
+  }
+
+  .art-hero h1 {
+    font-size: clamp(3rem, 13vw, 5rem);
+  }
+
+  .art-section-heading {
+    display: block;
+  }
+
+  .art-work-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 330px 220px;
+  }
+
+  .art-work-feature {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  .art-craft-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .art-craft-image {
+    height: 320px;
+  }
+
+  .art-process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .art-process-grid figure {
+    height: 320px;
+  }
+
+  .art-process-grid img {
+    height: 275px;
+  }
+}
